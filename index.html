@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -57,7 +57,7 @@ input{width:170px;padding:13px;border:2px solid #d8c9f5;border-radius:12px;font-
 <script>
 const $ = id => document.getElementById(id);
 
-let digits = 2;
+let difficulty = 1;
 let total = 0, correct = 0, wrong = 0;
 let current, reviewMode = false, submitted = false;
 let wrongList = [];
@@ -67,11 +67,30 @@ function random(min,max) {
   return Math.floor(Math.random()*(max-min+1))+min;
 }
 
-function makeQuestion(d = digits) {
-  const min = d === 2 ? 10 : 100;
-  const max = d === 2 ? 99 : 999;
-  const a = random(min,max), b = random(min,max);
-  return {a,b,answer:a+b,digits:d};
+function makeQuestion() {
+  // Both difficulty levels use two-digit numbers.
+  const maxNumber = difficulty === 1 ? 49 : 89;
+
+  // Randomly choose addition or subtraction.
+  const operation = Math.random() < 0.5 ? "+" : "-";
+
+  let a, b, answer;
+
+  if(operation === "+") {
+    // Both numbers are at least 10.
+    // The sum can never exceed 99.
+    a = random(10, maxNumber);
+    b = random(10, 99 - a);
+    answer = a + b;
+  } else {
+    // Both numbers are two-digit numbers.
+    // The result can never be negative.
+    a = random(20, 99);
+    b = random(10, a);
+    answer = a - b;
+  }
+
+  return {a, b, operation, answer};
 }
 
 function updateStats() {
@@ -84,9 +103,9 @@ function updateStats() {
 }
 
 function updateLevel() {
-  $('level').textContent = digits === 2
-    ? 'LEVEL 1 · TWO-DIGIT ADDITION'
-    : 'LEVEL 2 · THREE-DIGIT ADDITION';
+  $('level').textContent = difficulty === 1
+    ? 'LEVEL 1 · TWO-DIGIT MATH'
+    : 'LEVEL 2 · TWO-DIGIT MATH CHALLENGE';
 }
 
 function show(q, isReview = false) {
@@ -94,7 +113,9 @@ function show(q, isReview = false) {
   reviewMode = isReview;
   submitted = false;
 
-  $('question').textContent = `${q.a} + ${q.b} = ?`;
+  $('question').textContent =
+    `${q.a} ${q.operation} ${q.b} = ?`;
+
   $('mode').textContent = isReview
     ? '📖 REVIEW MODE · Try again!'
     : '';
@@ -110,24 +131,25 @@ function show(q, isReview = false) {
 }
 
 function newQuestion() {
-  show(makeQuestion(),false);
+  show(makeQuestion(), false);
 }
 
 function updateDifficulty(isCorrect) {
   recent.push(isCorrect);
+
   if(recent.length > 10) recent.shift();
 
   if(recent.length === 10) {
     const score = recent.filter(Boolean).length;
 
-    if(digits === 2 && score >= 8) {
-      digits = 3;
+    if(difficulty === 1 && score >= 8) {
+      difficulty = 2;
       recent = [];
       $('feedback').textContent += ' 🌟 Level up!';
-    } else if(digits === 3 && score <= 4) {
-      digits = 2;
+    } else if(difficulty === 2 && score <= 4) {
+      difficulty = 1;
       recent = [];
-      $('feedback').textContent += ' Let’s practice 2-digit sums!';
+      $('feedback').textContent += ' Let’s practice easier questions!';
     }
   }
 }
@@ -135,7 +157,7 @@ function updateDifficulty(isCorrect) {
 function submitAnswer() {
   const value = $('answer').value.trim();
 
-  if(!value) {
+  if(value === '') {
     $('feedback').textContent = 'Enter your answer first 😊';
     return;
   }
@@ -146,29 +168,41 @@ function submitAnswer() {
 
   if(isCorrect) {
     correct++;
+
     $('feedback').textContent = '🎉 Brilliant! That is correct!';
     $('feedback').style.color = '#15966f';
 
     if(reviewMode) {
-      wrongList.splice(
-        wrongList.findIndex(q => q === current),
-        1
-      );
+      const index = wrongList.indexOf(current);
+      if(index !== -1) wrongList.splice(index, 1);
     }
+
   } else {
     wrong++;
+
     $('feedback').textContent =
       `Good try! The answer is ${current.answer}. 💪`;
+
     $('feedback').style.color = '#c07813';
 
-    if(!reviewMode) wrongList.push(current);
+    if(!reviewMode) {
+      wrongList.push(current);
+    } else {
+      // Move the missed question to the end of the review queue.
+      const index = wrongList.indexOf(current);
+      if(index !== -1) {
+        wrongList.splice(index, 1);
+        wrongList.push(current);
+      }
+    }
   }
 
-  if(!reviewMode) updateDifficulty(isCorrect);
-  else updateDifficulty(isCorrect);
+  // All attempts, including review attempts, count toward difficulty.
+  updateDifficulty(isCorrect);
 
   submitted = true;
   $('answer').disabled = true;
+
   $('next').textContent = reviewMode
     ? 'Next review ➜'
     : 'Next question ➜';
@@ -178,7 +212,7 @@ function submitAnswer() {
 
 function nextReview() {
   if(wrongList.length) {
-    show(wrongList[0],true);
+    show(wrongList[0], true);
   } else {
     reviewMode = false;
     $('mode').textContent = '';
@@ -200,11 +234,11 @@ $('next').addEventListener('click', () => {
   }
 });
 
-$('answer').addEventListener('keydown',e => {
+$('answer').addEventListener('keydown', e => {
   if(e.key === 'Enter') $('next').click();
 });
 
-$('review').addEventListener('click',() => {
+$('review').addEventListener('click', () => {
   if(wrongList.length) nextReview();
 });
 
@@ -213,3 +247,4 @@ newQuestion();
 </script>
 </body>
 </html>
+```
