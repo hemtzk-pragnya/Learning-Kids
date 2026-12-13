@@ -75,12 +75,12 @@ function makeQuestion() {
 
   let a, b, answer;
 
-  // Allowed ending digits: 0, 1, 2, 3, 4, 5.
+  // Allowed ending digits: 0, 1, 2, 3, 4.
   function randomNumber(min, max) {
     const numbers = [];
 
     for(let i = min; i <= max; i++) {
-      if(i % 10 <= 5) {
+      if(i % 10 <= 4) {
         numbers.push(i);
       }
     }
