@@ -305,6 +305,41 @@ Keep reading, learning and having fun! 🌟
 
 <script>
 
+  // START GAME
+
+// KEEP THE IPAD SCREEN AWAKE
+
+let wakeLock = null;
+
+async function keepScreenAwake() {
+  try {
+    if ("wakeLock" in navigator) {
+      wakeLock = await navigator.wakeLock.request("screen");
+      console.log("Screen will stay awake.");
+    }
+  } catch (error) {
+    console.log("Screen wake lock unavailable:", error);
+  }
+}
+
+// Request again if the user returns to the game tab.
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") {
+    keepScreenAwake();
+  }
+});
+
+// Try when the game opens.
+keepScreenAwake();
+
+// Also request after the first tap, for browsers that require user interaction.
+document.addEventListener("click", () => {
+  if (!wakeLock || wakeLock.released) {
+    keepScreenAwake();
+  }
+}, { once: true });
+
+  
 const $ = id => document.getElementById(id);
 
 // Save progress safely on this device.
