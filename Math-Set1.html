@@ -75,18 +75,33 @@ function makeQuestion() {
 
   let a, b, answer;
 
-  // All numbers must end in 0 or 5.
+  // Generate numbers ending in 0, 1, 2, 3, 4, or 5.
+  function randomNumber(min, max) {
+    const numbers = [];
+
+    for(let i = min; i <= max; i++) {
+      if(i % 10 <= 5) {
+        numbers.push(i);
+      }
+    }
+
+    return numbers[random(0, numbers.length - 1)];
+  }
+
   if(operation === "+") {
-    // Both numbers are multiples of 5.
-    // The sum can never exceed 99.
-    a = random(2, Math.floor(maxNumber / 5)) * 5;
-    b = random(2, Math.floor((99 - a) / 5)) * 5;
+    // Both numbers follow the allowed ending-digit rule.
+    // The sum cannot exceed 99.
+    a = randomNumber(10, maxNumber);
+    b = randomNumber(10, 99 - a);
+
     answer = a + b;
+
   } else {
-    // Both numbers are multiples of 5.
-    // The result can never be negative.
-    a = random(4, 19) * 5;
-    b = random(2, Math.floor(a / 5)) * 5;
+    // Both numbers follow the allowed ending-digit rule.
+    // The result cannot be negative.
+    a = randomNumber(20, 99);
+    b = randomNumber(10, a - 1);
+
     answer = a - b;
   }
 
