@@ -75,7 +75,7 @@ function makeQuestion() {
 
   let a, b, answer;
 
-  // Generate numbers ending in 0, 1, 2, 3, 4, or 5.
+  // Allowed ending digits: 0, 1, 2, 3, 4, 5.
   function randomNumber(min, max) {
     const numbers = [];
 
@@ -89,19 +89,17 @@ function makeQuestion() {
   }
 
   if(operation === "+") {
-    // Both numbers follow the allowed ending-digit rule.
-    // The sum cannot exceed 99.
+    // Both numbers must have an allowed ending digit.
+    // Sum cannot exceed 99.
     a = randomNumber(10, maxNumber);
     b = randomNumber(10, 99 - a);
-
     answer = a + b;
 
   } else {
-    // Both numbers follow the allowed ending-digit rule.
-    // The result cannot be negative.
+    // Both numbers must have an allowed ending digit.
+    // Result cannot be negative.
     a = randomNumber(20, 99);
     b = randomNumber(10, a - 1);
-
     answer = a - b;
   }
 
