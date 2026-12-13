@@ -3,246 +3,428 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Math Adventure</title>
+<title>Story Adventure</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background:linear-gradient(135deg,#fff0a8,#ffd9ec);font-family:"Trebuchet MS",Arial;color:#263238}
-.game{width:min(100%,570px);background:white;border-radius:28px;padding:25px;text-align:center;box-shadow:0 12px 35px #7546bd22}
-h1{color:#7546bd;margin:0;font-size:2rem}
-.sub{color:#68717c;margin:7px 0 20px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat{background:#f5f0ff;padding:10px 4px;border-radius:13px;font-size:.85rem}
-.stat strong{display:block;font-size:1.4rem;margin-top:4px}
-.good{background:#e8f8f1}.bad{background:#fff0ed}
-button{border:0;border-radius:13px;padding:13px 19px;color:white;background:#7546bd;font-size:1rem;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.45;cursor:not-allowed}
-#review{background:#e08b27;margin:15px 0}
-.level{color:#7546bd;font-weight:bold;margin:12px}
-.mode{color:#b36a13;font-size:.9rem;font-weight:bold;min-height:20px}
-.question{margin:14px 0 18px;padding:24px 8px;background:#f5f0ff;border-radius:20px;font-size:clamp(2.4rem,10vw,3.7rem);font-weight:bold}
-input{width:170px;padding:13px;border:2px solid #d8c9f5;border-radius:12px;font-size:1.4rem;text-align:center}
-#next{background:#159b7b;min-width:155px}
-#feedback{min-height:38px;margin:17px 0;font-weight:bold}
-.note{color:#89919a;font-size:.85rem;line-height:1.5}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:16px;
+  background:linear-gradient(135deg,#fff0a8,#ffd9ec);
+  font-family:"Trebuchet MS",Arial,sans-serif;
+  color:#263238;
+}
+
+.game{
+  width:min(100%,620px);
+  background:white;
+  border-radius:28px;
+  padding:25px;
+  text-align:center;
+  box-shadow:0 12px 35px #7546bd22;
+}
+
+h1{
+  color:#7546bd;
+  margin:0;
+  font-size:2rem;
+}
+
+.sub{
+  color:#68717c;
+  margin:7px 0 18px;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:15px;
+}
+
+.stat{
+  background:#f5f0ff;
+  padding:12px;
+  border-radius:13px;
+  font-size:.9rem;
+}
+
+.stat strong{
+  display:block;
+  font-size:1.4rem;
+  margin-top:5px;
+}
+
+.level{
+  color:#7546bd;
+  font-weight:bold;
+  margin:12px;
+}
+
+.story-title{
+  color:#b36a13;
+  font-size:1.3rem;
+  font-weight:bold;
+  margin:15px 0;
+}
+
+.story{
+  background:#fff9e9;
+  border-radius:18px;
+  padding:18px;
+  text-align:left;
+  margin:15px 0;
+  line-height:1.8;
+  font-size:1.08rem;
+}
+
+.story p{
+  margin:5px 0;
+}
+
+button{
+  border:0;
+  border-radius:13px;
+  padding:13px 18px;
+  color:white;
+  background:#7546bd;
+  font-size:1rem;
+  font-weight:bold;
+  cursor:pointer;
+  margin:5px;
+}
+
+button:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+#complete{
+  background:#159b7b;
+}
+
+#newStory{
+  background:#e08b27;
+}
+
+#feedback{
+  min-height:30px;
+  margin:15px 0;
+  font-weight:bold;
+}
+
+.note{
+  color:#89919a;
+  font-size:.85rem;
+  line-height:1.5;
+}
 </style>
 </head>
+
 <body>
+
 <main class="game">
-<h1>🚀 Math Adventure!</h1>
-<p class="sub">Keep going and grow your math skills!</p>
+
+<h1>📚 Story Adventure!</h1>
+
+<p class="sub">
+Read a little story every day and grow your reading skills!
+</p>
 
 <div class="stats">
- <div class="stat">⭐ Answered<strong id="total">0</strong></div>
- <div class="stat good">✅ Correct<strong id="correct">0</strong></div>
- <div class="stat bad">❌ Wrong<strong id="wrong">0</strong></div>
+  <div class="stat">
+    📖 Stories completed
+    <strong id="completed">0</strong>
+  </div>
+
+  <div class="stat">
+    ⭐ Reading level
+    <strong id="levelNumber">1</strong>
+  </div>
 </div>
 
-<div>
-<button id="review">📖 Review wrong answers (0)</button>
+<div class="level" id="level">
+LEVEL 1 · LITTLE WORDS
 </div>
 
-<div class="level" id="level"></div>
-<div class="mode" id="mode"></div>
-<div class="question" id="question"></div>
+<div class="story-title" id="storyTitle">
+The Little Adventure
+</div>
 
-<input id="answer" type="number" inputmode="numeric" placeholder="Answer" aria-label="Answer">
+<div class="story" id="story"></div>
 
-<div id="feedback" aria-live="polite">You can do it! 😊</div>
-<button id="next">Next ➜</button>
+<div id="feedback" aria-live="polite">
+Enjoy your story! 😊
+</div>
 
-<p class="note">Every attempt counts toward accuracy, including review attempts.<br>There is no finish line! 🌟</p>
+<button id="complete">
+✅ I finished this story
+</button>
+
+<button id="newStory">
+📖 New story
+</button>
+
+<p class="note">
+Complete 100 stories to unlock the next reading level.
+There is always a new story waiting! 🌟
+</p>
+
 </main>
 
 <script>
 const $ = id => document.getElementById(id);
 
-let difficulty = 1;
-let total = 0, correct = 0, wrong = 0;
-let current, reviewMode = false, submitted = false;
-let wrongList = [];
-let recent = [];
+// Save reading progress on this device.
+let completed = Number(
+  localStorage.getItem("storyCompleted") || 0
+);
 
-function random(min,max) {
-  return Math.floor(Math.random()*(max-min+1))+min;
+let currentStoryCompleted = false;
+
+// Difficulty increases after every 100 completed stories.
+function getLevel(){
+  return Math.floor(completed / 100) + 1;
 }
 
-function makeQuestion() {
-  // Both difficulty levels use two-digit numbers.
-  const maxNumber = difficulty === 1 ? 49 : 89;
+function updateProgress(){
+  const level = getLevel();
 
-  // Randomly choose addition or subtraction.
-  const operation = Math.random() < 0.5 ? "+" : "-";
+  $("completed").textContent = completed;
+  $("levelNumber").textContent = level;
 
-  let a, b, answer;
+  $("level").textContent =
+    `LEVEL ${level} · ${levelName(level)}`;
+}
 
-  if(operation === "+") {
-    // Both numbers are at least 10.
-    // The sum can never exceed 99.
-    a = random(10, maxNumber);
-    b = random(10, 99 - a);
-    answer = a + b;
+function levelName(level){
+  if(level === 1) return "LITTLE WORDS";
+  if(level === 2) return "EASY WORDS";
+  if(level === 3) return "GROWING WORDS";
+  if(level === 4) return "NEW WORDS";
+  if(level === 5) return "STORY EXPLORER";
+
+  return "ADVANCED STORY READER";
+}
+
+function randomItem(arr){
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+// Vocabulary is unlocked as the reading level grows.
+const wordBanks = [
+  {
+    names:["Sam","Mia","Ben","Tom","Ana","Max"],
+    animals:["cat","dog","hen","fox","pig","duck"],
+    places:["park","farm","pond","yard","woods"],
+    things:["red hat","big ball","toy","small bag","red box"],
+    actions:["ran","jumped","played","sang","smiled"],
+    feelings:["glad","happy","kind","brave","calm"],
+    problems:["lost a toy","saw a small bug","heard a loud sound",
+              "found a lost pup","saw a bird in need"]
+  },
+  {
+    names:["Lily","Jack","Ruby","Leo","Ella","Noah"],
+    animals:["rabbit","monkey","turtle","kitten","puppy"],
+    places:["garden","beach","forest","river","hill"],
+    things:["blue kite","green ball","picnic bag","magic key"],
+    actions:["helped","shared","climbed","searched","carried"],
+    feelings:["proud","excited","gentle","cheerful","curious"],
+    problems:["found a lost map","saw a tiny nest",
+              "could not find the path","heard a soft cry"]
+  },
+  {
+    names:["Oliver","Sophie","Harry","Grace","Maya","Ethan"],
+    animals:["dolphin","parrot","squirrel","butterfly","penguin"],
+    places:["mountain","meadow","island","lake","cottage"],
+    things:["wooden box","silver bell","secret note","bright lantern"],
+    actions:["discovered","explored","rescued","followed","collected"],
+    feelings:["delighted","worried","hopeful","surprised","confident"],
+    problems:["found a hidden path","noticed a strange light",
+              "discovered a tiny cave","found a message in a bottle"]
+  },
+  {
+    names:["Isabella","Daniel","Amelia","Lucas","Chloe","Arjun"],
+    animals:["hedgehog","octopus","flamingo","kangaroo","raccoon"],
+    places:["waterfall","village","rainforest","castle","valley"],
+    things:["treasure chest","ancient book","crystal stone","wooden flute"],
+    actions:["investigated","protected","gathered","prepared","rescued"],
+    feelings:["astonished","determined","grateful","delighted","patient"],
+    problems:["found an unusual footprint","noticed a hidden doorway",
+              "heard a mysterious melody","discovered a secret garden"]
+  },
+  {
+    names:["Charlotte","Benjamin","Aarav","Zara","Alexander","Amara"],
+    animals:["chameleon","armadillo","peacock","elephant","polar bear"],
+    places:["mountain village","coral reef","ancient forest",
+            "desert island","snowy valley"],
+    things:["compass","telescope","journal","crystal","treasure map"],
+    actions:["investigated","discovered","organized","journeyed","protected"],
+    feelings:["astonished","determined","thoughtful","courageous","grateful"],
+    problems:["uncovered a forgotten secret","found a mysterious symbol",
+              "discovered an unusual pattern","noticed a hidden passage"]
+  }
+];
+
+function vocabulary(){
+  const level = getLevel();
+
+  // Add a new vocabulary bank at each level.
+  const available = wordBanks.slice(
+    0,
+    Math.min(level, wordBanks.length)
+  );
+
+  const result = {};
+
+  Object.keys(wordBanks[0]).forEach(key => {
+    result[key] = available.flatMap(bank => bank[key]);
+  });
+
+  return result;
+}
+
+function makeStory(){
+  const words = vocabulary();
+
+  const name = randomItem(words.names);
+  const animal = randomItem(words.animals);
+  const place = randomItem(words.places);
+  const thing = randomItem(words.things);
+  const action = randomItem(words.actions);
+  const feeling = randomItem(words.feelings);
+  const problem = randomItem(words.problems);
+
+  const name2 = randomItem(
+    words.names.filter(n => n !== name)
+  );
+
+  const animalSound = randomItem([
+    "a soft sound",
+    "a loud call",
+    "a happy song",
+    "a tiny squeak"
+  ]);
+
+  const level = getLevel();
+
+  let lines = [
+    `One day, ${name} went to the ${place}.`,
+    `${name} had a ${thing}.`,
+    `The sun was bright and the sky was blue.`,
+    `${name} saw ${name2} near a tree.`,
+    `They saw a ${animal} near the path.`,
+    `Then they ${problem}.`,
+    `${name} felt ${feeling}.`,
+    `${name2} said, "Let us help!"`,
+    `They ${action} and worked as a team.`,
+    `Soon, the little problem was solved.`,
+    `The ${animal} was safe and happy.`,
+    `${name} went home with a big smile.`
+  ];
+
+  // Higher levels introduce richer sentence structures.
+  if(level >= 3){
+    lines[2] =
+      `The sun was bright, and a cool wind blew through the trees.`;
+
+    lines[8] =
+      `${name} and ${name2} worked as a team because they wanted to help.`;
+  }
+
+  if(level >= 4){
+    lines[9] =
+      `After some time, their kind plan worked, and the problem was solved.`;
+  }
+
+  if(level >= 5){
+    lines[11] =
+      `${name} went home with a big smile, proud of the kind thing they had done.`;
+  }
+
+  // Every second level after level 5 adds a richer story detail.
+  if(level >= 6){
+    const connectors = [
+      "Although the task was hard,",
+      "Even though the path was long,",
+      "While the wind was blowing,",
+      "Because they stayed calm,"
+    ];
+
+    const connector = randomItem(connectors);
+
+    lines[7] =
+      `${connector} ${name} and ${name2} did not give up.`;
+  }
+
+  return {
+    title: randomItem([
+      `${name}'s Big Day`,
+      `A Day in the ${place}`,
+      `The Kind ${animal}`,
+      `${name} and the ${thing}`,
+      `A Happy Adventure`
+    ]),
+    lines
+  };
+}
+
+function displayStory(){
+  const story = makeStory();
+
+  $("storyTitle").textContent = story.title;
+
+  $("story").innerHTML = "";
+
+  story.lines.forEach((line,index) => {
+    const p = document.createElement("p");
+    p.textContent = `${index + 1}. ${line}`;
+    $("story").appendChild(p);
+  });
+
+  currentStoryCompleted = false;
+
+  $("complete").disabled = false;
+  $("feedback").textContent = "Enjoy your story! 😊";
+
+  $("complete").textContent = "✅ I finished this story";
+}
+
+$("complete").addEventListener("click", () => {
+  if(currentStoryCompleted) return;
+
+  completed++;
+
+  localStorage.setItem("storyCompleted", completed);
+
+  currentStoryCompleted = true;
+
+  updateProgress();
+
+  $("complete").disabled = true;
+  $("complete").textContent = "🎉 Story completed!";
+
+  if(completed % 100 === 0){
+    $("feedback").textContent =
+      `🌟 Amazing! You completed 100 more stories! Welcome to Level ${getLevel()}!`;
   } else {
-    // Both numbers are two-digit numbers.
-    // The result can never be negative.
-    a = random(20, 99);
-    b = random(10, a);
-    answer = a - b;
-  }
-
-  return {a, b, operation, answer};
-}
-
-function updateStats() {
-  $('total').textContent = total;
-  $('correct').textContent = correct;
-  $('wrong').textContent = wrong;
-  $('review').textContent =
-    `📖 Review wrong answers (${wrongList.length})`;
-  $('review').disabled = wrongList.length === 0;
-}
-
-function updateLevel() {
-  $('level').textContent = difficulty === 1
-    ? 'LEVEL 1 · TWO-DIGIT MATH'
-    : 'LEVEL 2 · TWO-DIGIT MATH CHALLENGE';
-}
-
-function show(q, isReview = false) {
-  current = q;
-  reviewMode = isReview;
-  submitted = false;
-
-  $('question').textContent =
-    `${q.a} ${q.operation} ${q.b} = ?`;
-
-  $('mode').textContent = isReview
-    ? '📖 REVIEW MODE · Try again!'
-    : '';
-
-  updateLevel();
-
-  $('answer').value = '';
-  $('answer').disabled = false;
-  $('next').textContent = 'Next ➜';
-  $('feedback').textContent = 'Take your time. 😊';
-  $('feedback').style.color = '#7546bd';
-  $('answer').focus();
-}
-
-function newQuestion() {
-  show(makeQuestion(), false);
-}
-
-function updateDifficulty(isCorrect) {
-  recent.push(isCorrect);
-
-  if(recent.length > 10) recent.shift();
-
-  if(recent.length === 10) {
-    const score = recent.filter(Boolean).length;
-
-    if(difficulty === 1 && score >= 8) {
-      difficulty = 2;
-      recent = [];
-      $('feedback').textContent += ' 🌟 Level up!';
-    } else if(difficulty === 2 && score <= 4) {
-      difficulty = 1;
-      recent = [];
-      $('feedback').textContent += ' Let’s practice easier questions!';
-    }
-  }
-}
-
-function submitAnswer() {
-  const value = $('answer').value.trim();
-
-  if(value === '') {
-    $('feedback').textContent = 'Enter your answer first 😊';
-    return;
-  }
-
-  const isCorrect = Number(value) === current.answer;
-
-  total++;
-
-  if(isCorrect) {
-    correct++;
-
-    $('feedback').textContent = '🎉 Brilliant! That is correct!';
-    $('feedback').style.color = '#15966f';
-
-    if(reviewMode) {
-      const index = wrongList.indexOf(current);
-      if(index !== -1) wrongList.splice(index, 1);
-    }
-
-  } else {
-    wrong++;
-
-    $('feedback').textContent =
-      `Good try! The answer is ${current.answer}. 💪`;
-
-    $('feedback').style.color = '#c07813';
-
-    if(!reviewMode) {
-      wrongList.push(current);
-    } else {
-      // Move the missed question to the end of the review queue.
-      const index = wrongList.indexOf(current);
-      if(index !== -1) {
-        wrongList.splice(index, 1);
-        wrongList.push(current);
-      }
-    }
-  }
-
-  // All attempts, including review attempts, count toward difficulty.
-  updateDifficulty(isCorrect);
-
-  submitted = true;
-  $('answer').disabled = true;
-
-  $('next').textContent = reviewMode
-    ? 'Next review ➜'
-    : 'Next question ➜';
-
-  updateStats();
-}
-
-function nextReview() {
-  if(wrongList.length) {
-    show(wrongList[0], true);
-  } else {
-    reviewMode = false;
-    $('mode').textContent = '';
-    $('feedback').textContent = '🎉 All missed questions cleared!';
-    newQuestion();
-  }
-}
-
-$('next').addEventListener('click', () => {
-  if(!submitted) {
-    submitAnswer();
-    return;
-  }
-
-  if(reviewMode) {
-    nextReview();
-  } else {
-    newQuestion();
+    $("feedback").textContent =
+      "🎉 Well done! You are becoming a great reader!";
   }
 });
 
-$('answer').addEventListener('keydown', e => {
-  if(e.key === 'Enter') $('next').click();
+$("newStory").addEventListener("click", () => {
+  displayStory();
 });
 
-$('review').addEventListener('click', () => {
-  if(wrongList.length) nextReview();
-});
+updateProgress();
+displayStory();
 
-updateStats();
-newQuestion();
 </script>
+
 </body>
 </html>
