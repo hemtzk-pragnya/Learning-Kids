@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Story Adventure - Home</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #e7f0ff, #fff1f5);
+  min-height: 100vh;
+  padding: 25px 15px;
+  color: #293653;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 8px;
+  color: #344c91;
+}
+
+.subtitle {
+  color: #68748e;
+  margin-bottom: 30px;
+  font-size: 1.1rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.card {
+  text-decoration: none;
+  color: inherit;
+  padding: 25px 15px;
+  border-radius: 22px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 5px 14px #00000012;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 9px 20px #00000020;
+}
+
+.card:active {
+  transform: scale(0.97);
+}
+
+.emoji {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.card h2 {
+  margin: 5px 0;
+  font-size: 1.25rem;
+}
+
+.card p {
+  margin: 5px 0 0;
+  font-size: 0.9rem;
+}
+
+.c1 { background: #ffe7b5; }
+.c2 { background: #d9f5e6; }
+.c3 { background: #e8e0ff; }
+.c4 { background: #ffdee5; }
+.c5 { background: #d9efff; }
+.c6 { background: #fff0c9; }
+
+footer {
+  margin-top: 35px;
+  color: #78839a;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .card {
+    padding: 20px 8px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>🌟 Story Adventure</h1>
+  <p class="subtitle">Choose your adventure and let the fun begin!</p>
+
+  <div class="grid">
+
+    <a href="stories.html" class="card c1">
+      <div class="emoji">📖</div>
+      <h2>Story Time</h2>
+      <p>Read exciting stories</p>
+    </a>
+
+    <a href="word-world.html" class="card c2">
+      <div class="emoji">🔤</div>
+      <h2>Word World</h2>
+      <p>Explore new words</p>
+    </a>
+
+    <a href="reading-games.html" class="card c3">
+      <div class="emoji">🧩</div>
+      <h2>Reading Games</h2>
+      <p>Learn while playing</p>
+    </a>
+
+    <a href="spelling.html" class="card c4">
+      <div class="emoji">✏️</div>
+      <h2>Spelling</h2>
+      <p>Become a spelling star</p>
+    </a>
+
+    <a href="vocabulary.html" class="card c5">
+      <div class="emoji">🌈</div>
+      <h2>Vocabulary</h2>
+      <p>Discover new words</p>
+    </a>
+
+    <a href="progress.html" class="card c6">
+      <div class="emoji">🏆</div>
+      <h2>My Progress</h2>
+      <p>See your achievements</p>
+    </a>
+
+  </div>
+
+  <footer>
+    Made with ❤️ for little readers
+  </footer>
+
+</div>
+
+</body>
+</html>
