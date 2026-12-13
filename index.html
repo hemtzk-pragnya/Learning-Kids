@@ -6,121 +6,234 @@
 <title>Story Adventure</title>
 
 <style>
-*{box-sizing:border-box}
+* { box-sizing: border-box; }
 
-body{
-  margin:0;
-  min-height:100vh;
-  display:grid;
-  place-items:center;
-  padding:16px;
-  background:linear-gradient(135deg,#fff0a8,#ffd9ec);
-  font-family:"Trebuchet MS",Arial,sans-serif;
-  color:#263238;
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: linear-gradient(135deg,#fff0a8,#ffd9ec);
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  color: #263238;
 }
 
-.game{
-  width:min(100%,620px);
-  background:white;
-  border-radius:28px;
-  padding:25px;
-  text-align:center;
-  box-shadow:0 12px 35px #7546bd22;
+.game {
+  width: min(100%, 680px);
+  background: white;
+  border-radius: 28px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 12px 35px #7546bd22;
 }
 
-h1{
-  color:#7546bd;
-  margin:0;
-  font-size:2rem;
+h1 {
+  color: #7546bd;
+  margin: 0;
+  font-size: 2rem;
 }
 
-.sub{
-  color:#68717c;
-  margin:7px 0 18px;
+.sub {
+  color: #68717c;
+  margin: 7px 0 18px;
 }
 
-.stats{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-  margin-bottom:15px;
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 15px;
 }
 
-.stat{
-  background:#f5f0ff;
-  padding:12px;
-  border-radius:13px;
-  font-size:.9rem;
+.stat {
+  background: #f5f0ff;
+  padding: 12px;
+  border-radius: 13px;
+  font-size: .9rem;
 }
 
-.stat strong{
-  display:block;
-  font-size:1.4rem;
-  margin-top:5px;
+.stat strong {
+  display: block;
+  font-size: 1.4rem;
+  margin-top: 5px;
 }
 
-.level{
-  color:#7546bd;
-  font-weight:bold;
-  margin:12px;
+.level {
+  color: #7546bd;
+  font-weight: bold;
+  margin: 15px;
 }
 
-.story-title{
-  color:#b36a13;
-  font-size:1.3rem;
-  font-weight:bold;
-  margin:15px 0;
+.progress-track {
+  background: #eee8f8;
+  height: 10px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 10px 0 18px;
 }
 
-.story{
-  background:#fff9e9;
-  border-radius:18px;
-  padding:18px;
-  text-align:left;
-  margin:15px 0;
-  line-height:1.8;
-  font-size:1.08rem;
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: #9b75d5;
+  transition: width .3s;
 }
 
-.story p{
-  margin:5px 0;
+.story-title {
+  color: #b36a13;
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin: 15px 0;
 }
 
-button{
-  border:0;
-  border-radius:13px;
-  padding:13px 18px;
-  color:white;
-  background:#7546bd;
-  font-size:1rem;
-  font-weight:bold;
-  cursor:pointer;
-  margin:5px;
+.story {
+  background: #fff9e9;
+  border-radius: 18px;
+  padding: 20px;
+  text-align: left;
+  margin: 15px 0;
+  line-height: 1.8;
+  font-size: 1.08rem;
 }
 
-button:disabled{
-  opacity:.45;
-  cursor:not-allowed;
+.story p {
+  margin: 0 0 12px;
 }
 
-#complete{
-  background:#159b7b;
+.story p:last-child {
+  margin-bottom: 0;
 }
 
-#newStory{
-  background:#e08b27;
+.vocabulary {
+  background: #f0f8ff;
+  border-radius: 16px;
+  padding: 15px;
+  margin: 15px 0;
+  text-align: left;
 }
 
-#feedback{
-  min-height:30px;
-  margin:15px 0;
-  font-weight:bold;
+.vocabulary h3 {
+  color: #3675a8;
+  margin: 0 0 10px;
+  font-size: 1.05rem;
 }
 
-.note{
-  color:#89919a;
-  font-size:.85rem;
-  line-height:1.5;
+.word {
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+.word strong {
+  color: #7546bd;
+}
+
+.quiz {
+  background: #f5f0ff;
+  border-radius: 18px;
+  padding: 18px;
+  margin: 18px 0;
+  text-align: left;
+}
+
+.quiz h3 {
+  color: #7546bd;
+  margin-top: 0;
+}
+
+.question {
+  background: white;
+  border-radius: 13px;
+  padding: 13px;
+  margin: 12px 0;
+}
+
+.question p {
+  font-weight: bold;
+  margin: 0 0 10px;
+}
+
+.answer {
+  display: block;
+  width: 100%;
+  background: #fff;
+  color: #39424a;
+  border: 2px solid #e5ddf3;
+  text-align: left;
+  margin: 7px 0;
+  font-weight: normal;
+}
+
+.answer:hover {
+  background: #f5f0ff;
+}
+
+.answer.correct {
+  background: #e3f7ed;
+  border-color: #159b7b;
+}
+
+.answer.wrong {
+  background: #fff0ef;
+  border-color: #e47777;
+}
+
+.answer:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+#quizFeedback {
+  font-weight: bold;
+  min-height: 25px;
+  text-align: center;
+}
+
+button {
+  border: 0;
+  border-radius: 13px;
+  padding: 13px 18px;
+  color: white;
+  background: #7546bd;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 5px;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+#complete {
+  background: #159b7b;
+}
+
+#newStory {
+  background: #e08b27;
+}
+
+#feedback {
+  min-height: 30px;
+  margin: 15px 0;
+  font-weight: bold;
+}
+
+.note {
+  color: #89919a;
+  font-size: .85rem;
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none;
+}
+
+@media(max-width:480px) {
+  .game { padding: 17px; }
+  .story { font-size: 1rem; padding: 15px; }
+  h1 { font-size: 1.7rem; }
 }
 </style>
 </head>
@@ -132,7 +245,7 @@ button:disabled{
 <h1>📚 Story Adventure!</h1>
 
 <p class="sub">
-Read a little story every day and grow your reading skills!
+Read a fun story every day and grow your reading skills!
 </p>
 
 <div class="stats">
@@ -148,14 +261,21 @@ Read a little story every day and grow your reading skills!
 </div>
 
 <div class="level" id="level">
-LEVEL 1 · LITTLE WORDS
+LEVEL 1 · LITTLE READERS
 </div>
 
-<div class="story-title" id="storyTitle">
-The Little Adventure
+<div class="progress-track">
+  <div class="progress-fill" id="progressFill"></div>
 </div>
+
+<div class="story-title" id="storyTitle"></div>
 
 <div class="story" id="story"></div>
+
+<div class="vocabulary">
+  <h3>🌟 New words to learn</h3>
+  <div id="vocabulary"></div>
+</div>
 
 <div id="feedback" aria-live="polite">
 Enjoy your story! 😊
@@ -169,29 +289,69 @@ Enjoy your story! 😊
 📖 New story
 </button>
 
+<section class="quiz hidden" id="quiz">
+  <h3>🧠 Let's see what you remember!</h3>
+  <p>Answer these three questions about your story.</p>
+  <div id="questions"></div>
+  <div id="quizFeedback" aria-live="polite"></div>
+</section>
+
 <p class="note">
 Complete 100 stories to unlock the next reading level.
-There is always a new story waiting! 🌟
+Keep reading, learning and having fun! 🌟
 </p>
 
 </main>
 
 <script>
+
 const $ = id => document.getElementById(id);
 
-// Save reading progress on this device.
-let completed = Number(
-  localStorage.getItem("storyCompleted") || 0
-);
+// Save progress safely on this device.
+function loadNumber(key, fallback) {
+  try {
+    const value = Number(localStorage.getItem(key));
+    return Number.isFinite(value) && value >= 0
+      ? Math.floor(value)
+      : fallback;
+  } catch {
+    return fallback;
+  }
+}
 
+let completed = loadNumber("storyCompleted", 0);
+let recentStories = [];
+
+try {
+  recentStories = JSON.parse(
+    localStorage.getItem("recentStories") || "[]"
+  );
+
+  if (!Array.isArray(recentStories)) recentStories = [];
+} catch {
+  recentStories = [];
+}
+
+let currentStory = null;
 let currentStoryCompleted = false;
+let answeredQuestions = 0;
+let correctAnswers = 0;
 
-// Difficulty increases after every 100 completed stories.
-function getLevel(){
+// READING LEVELS
+
+function getLevel() {
   return Math.floor(completed / 100) + 1;
 }
 
-function updateProgress(){
+function levelName(level) {
+  if (level === 1) return "LITTLE READERS";
+  if (level === 2) return "GROWING READERS";
+  if (level === 3) return "CONFIDENT READERS";
+  if (level === 4) return "SUPER READERS";
+  return "STORY EXPLORERS";
+}
+
+function updateProgress() {
   const level = getLevel();
 
   $("completed").textContent = completed;
@@ -199,207 +359,433 @@ function updateProgress(){
 
   $("level").textContent =
     `LEVEL ${level} · ${levelName(level)}`;
+
+  const progress = completed % 100;
+
+  $("progressFill").style.width =
+    progress + "%";
 }
 
-function levelName(level){
-  if(level === 1) return "LITTLE WORDS";
-  if(level === 2) return "EASY WORDS";
-  if(level === 3) return "GROWING WORDS";
-  if(level === 4) return "NEW WORDS";
-  if(level === 5) return "STORY EXPLORER";
+// STORY LIBRARY
+// Each story has a different plot, setting and adventure.
 
-  return "ADVANCED STORY READER";
+const stories = [
+
+{
+title: "The Missing Teddy Bear 🧸",
+paragraphs: [
+"It was Saturday morning. Emma wanted to play with her teddy bear, but it was not in her bed.",
+"\"Where is Teddy?\" she asked. She looked under her bed. No Teddy! She looked in the toy box. Still no Teddy!",
+"Then she heard a funny noise from the kitchen. \"Could that be Teddy?\" Emma wondered.",
+"She walked into the kitchen and saw her little brother sitting on the floor. He was holding Teddy and giving him a biscuit!",
+"\"Ah! There you are!\" Emma laughed. Her brother smiled and gave Teddy a big hug.",
+"Emma took her bear back to her room. Then she had a wonderful idea. She put a little blanket on the floor and made a teddy bear picnic.",
+"Her brother brought two cups. Teddy sat in the middle, ready for his treat. What a lovely morning!"
+],
+words: [
+["wondered","thought about something"],
+["picnic","a meal eaten outside or on a blanket"],
+["wonderful","very nice and special"]
+],
+questions: [
+{q:"Where did Emma find Teddy?",a:["In the garden","In the kitchen","Under the bed"],correct:1},
+{q:"Who was holding Teddy?",a:["Her brother","Her friend","Her mother"],correct:0},
+{q:"What did Emma make at the end?",a:["A cake","A teddy bear picnic","A new toy"],correct:1}
+]
+},
+
+{
+title: "The Little Red Boat 🚣",
+paragraphs: [
+"Tom had a little red boat. It was made of wood and had a blue flag.",
+"One sunny day, he took it to the pond with his dad. The water was calm, and small ducks swam near the shore.",
+"Tom placed his boat on the water. It floated away from the edge.",
+"\"Look, Dad! My boat is sailing!\" Tom said.",
+"Suddenly, the wind blew. The boat moved towards a big green plant.",
+"Tom watched as it got stuck between two leaves. He did not want to lose it.",
+"His dad found a long stick and gently pulled the boat back.",
+"Tom was very happy. He put the boat in his bag and said, \"Next time, I will bring a longer string!\"",
+"On the way home, he saw a duck swimming beside him. Perhaps it wanted to be the boat's friend!"
+],
+words: [
+["calm","quiet and still"],
+["floated","stayed on top of the water"],
+["gently","in a soft and careful way"]
+],
+questions: [
+{q:"What colour was Tom's boat?",a:["Green","Blue","Red"],correct:2},
+{q:"Where did the boat get stuck?",a:["Between two leaves","Under a bridge","In the sand"],correct:0},
+{q:"How did Dad get the boat back?",a:["He jumped in","He used a long stick","He used a net"],correct:1}
+]
+},
+
+{
+title: "A Surprise for Mum 🌷",
+paragraphs: [
+"Lily wanted to make Mum a special surprise. It was her birthday, and Lily wanted to make her smile.",
+"She went into the garden and picked some pretty flowers. There were yellow ones, pink ones and white ones.",
+"She put the flowers in a small glass jar. Then she made a card with bright colours.",
+"\"I love you, Mum!\" she wrote inside.",
+"But there was one problem. Lily could not find the glue!",
+"She looked in the drawer. She looked on the table. At last, she found it beside the big sofa.",
+"She finished her card and placed it next to the flowers.",
+"When Mum came home, Lily shouted, \"Happy birthday!\"",
+"Mum gave her a big hug. \"This is the best surprise!\" she said.",
+"Lily smiled. She was happy because she had made someone else happy too."
+],
+words: [
+["surprise","something nice that you do not expect"],
+["special","different in a good way"],
+["beside","next to something"]
+],
+questions: [
+{q:"Whose birthday was it?",a:["Lily's","Mum's","Dad's"],correct:1},
+{q:"What could Lily not find?",a:["The flowers","The glue","The card"],correct:1},
+{q:"How did Mum feel?",a:["Sad","Angry","Happy"],correct:2}
+]
+},
+
+{
+title: "The Brave Little Rabbit 🐰",
+paragraphs: [
+"One morning, a little rabbit called Pip went for a walk in the woods.",
+"He liked to hop over stones and look at the tall trees. He was looking for some sweet berries.",
+"Then he heard a tiny voice. \"Help! Help!\"",
+"Pip looked around. He saw a small bird sitting on the ground. One of its wings was caught under a little branch.",
+"\"Don't worry,\" said Pip. \"I will help you.\"",
+"He pushed the branch with his paws. It was not easy, but Pip kept trying.",
+"At last, the bird was free. It shook its wings and gave a happy chirp.",
+"\"Thank you, Pip!\" said the bird.",
+"Pip smiled. He had not found any berries, but he had made a new friend.",
+"On his way home, he felt proud. Helping someone was even better than finding a tasty treat."
+],
+words: [
+["branch","a part of a tree that grows out from the trunk"],
+["paws","the feet of some animals"],
+["proud","happy about something good you have done"]
+],
+questions: [
+{q:"What was Pip looking for?",a:["Berries","A new home","A big stone"],correct:0},
+{q:"What was wrong with the bird?",a:["It was hungry","Its wing was caught","It was sleeping"],correct:1},
+{q:"How did Pip feel at the end?",a:["Proud","Sleepy","Angry"],correct:0}
+]
+},
+
+{
+title: "The Cake That Fell! 🎂",
+paragraphs: [
+"Ben wanted to help Dad make a chocolate cake. He put on his little apron and washed his hands.",
+"First, they mixed the eggs, milk and flour in a big bowl. Then Ben added the chocolate.",
+"\"Can I stir it?\" he asked.",
+"\"Of course!\" said Dad.",
+"Ben stirred and stirred. Soon, the cake mix was ready. Dad put it in the oven.",
+"While they waited, Ben set the table. He put out the plates and forks.",
+"At last, the cake was ready. Dad took it out of the oven and placed it on the table.",
+"But oh no! The cake slipped off the plate and landed on the floor!",
+"Ben looked at Dad. Dad looked at Ben. Then they both started to laugh.",
+"\"Let's make another one,\" said Dad. This time, Ben held the plate very carefully!"
+],
+words: [
+["apron","clothes worn to keep your shirt clean"],
+["stir","to mix something with a spoon"],
+["carefully","in a way that stops things from going wrong"]
+],
+questions: [
+{q:"What kind of cake did Ben make?",a:["Vanilla","Chocolate","Strawberry"],correct:1},
+{q:"What did Ben do while waiting?",a:["Set the table","Watch TV","Play outside"],correct:0},
+{q:"Where did the cake land?",a:["On a chair","On the floor","In the oven"],correct:1}
+]
+},
+
+{
+title: "The Secret Garden Gate 🌻",
+paragraphs: [
+"Anna was playing in her garden when she saw something strange behind the big tree.",
+"It was a small wooden gate. She had never seen it before!",
+"She pushed it gently. The gate opened with a little creak.",
+"Behind it was a lovely garden. There were bright flowers, tall grass and a tiny pond.",
+"A yellow butterfly flew past her nose. Anna followed it along a small path.",
+"At the end of the path, she found a little wooden bench. On it sat a small note.",
+"The note said, \"Plant a flower and watch it grow.\"",
+"Anna found a little space in the soil. She planted a seed and gave it some water.",
+"She visited the secret garden every day. Soon, a tiny green leaf came out of the ground.",
+"Anna smiled. She could not wait to see her flower grow!"
+],
+words: [
+["creak","a short, squeaky sound"],
+["path","a small way to walk"],
+["soil","the earth where plants grow"]
+],
+questions: [
+{q:"What did Anna find behind the tree?",a:["A small gate","A big house","A red ball"],correct:0},
+{q:"What was sitting on the bench?",a:["A bird","A note","A flower"],correct:1},
+{q:"What did Anna plant?",a:["A tree","A flower seed","A carrot"],correct:1}
+]
+},
+
+{
+title: "The Day It Snowed ❄️",
+paragraphs: [
+"Jack woke up and looked out of his window. Everything was white!",
+"Snow had covered the garden, the cars and the trees. Jack had never seen so much snow.",
+"\"Can we go outside?\" he asked.",
+"His dad helped him put on his warm coat, gloves and boots.",
+"Outside, Jack made a snowball. Then he made another one.",
+"His sister came out and they started a snowball game. They laughed as they ran around the garden.",
+"Next, they made a snowman. They used two stones for eyes and a carrot for its nose.",
+"Jack found an old hat and put it on the snowman's head.",
+"\"He looks very smart!\" said his sister.",
+"When it was time to go inside, Jack waved goodbye to the snowman.",
+"\"See you tomorrow, my snowy friend!\""
+],
+words: [
+["covered","had something all over it"],
+["gloves","clothes worn on your hands"],
+["smart","looking neat and nice"]
+],
+questions: [
+{q:"What was outside?",a:["Rain","Snow","Sand"],correct:1},
+{q:"What did they use for the snowman's nose?",a:["A stick","A stone","A carrot"],correct:2},
+{q:"What did Jack put on the snowman's head?",a:["A hat","A scarf","A bucket"],correct:0}
+]
+},
+
+{
+title: "The Little Lost Duck 🦆",
+paragraphs: [
+"One afternoon, Sara was walking near the pond with her grandad.",
+"She heard a little quack. Then she heard it again.",
+"Near a tall bush, she saw a tiny yellow duck. It was walking all alone.",
+"\"Where is your family?\" Sara asked.",
+"The duck gave a loud quack. Sara looked around, but she could not see any other ducks.",
+"Grandad said, \"Let's wait here for a little while. Perhaps its family is nearby.\"",
+"They sat on the grass and watched the pond.",
+"After a few minutes, a big duck swam towards the little one. Two more ducks followed behind.",
+"The little duck ran to its family and jumped into the water.",
+"Sara smiled. \"I'm glad we stayed,\" she said.",
+"Grandad nodded. \"Sometimes the best thing to do is be patient.\""
+],
+words: [
+["nearby","not far away"],
+["patient","able to wait without getting upset"],
+["family","people or animals who belong together"]
+],
+questions: [
+{q:"Who was Sara with?",a:["Her brother","Her grandad","Her friend"],correct:1},
+{q:"What animal did she find?",a:["A little duck","A kitten","A rabbit"],correct:0},
+{q:"What happened at the end?",a:["The duck found its family","The duck flew away","The duck went home with Sara"],correct:0}
+]
+},
+
+{
+title: "The Big Red Balloon 🎈",
+paragraphs: [
+"Leo had a big red balloon. He took it with him when he went to the park.",
+"He held the string tightly as he ran across the grass.",
+"Then a strong wind blew. The balloon pulled at his hand.",
+"Oh no! The string slipped away, and the balloon flew up into the sky.",
+"Leo watched it go higher and higher. He felt sad.",
+"An older girl saw him looking up. \"Don't worry,\" she said. \"Let's see where it goes!\"",
+"They watched the balloon float over the trees. Then it got caught on a low branch.",
+"The girl found a long stick and helped Leo bring it down.",
+"\"Thank you!\" said Leo.",
+"\"You're welcome,\" she smiled.",
+"Leo held his balloon close. This time, he tied the string around his wrist.",
+"Then he asked the girl if she wanted to play. Soon, they were both laughing together."
+],
+words: [
+["tightly","with a strong hold"],
+["float","to move gently through the air or water"],
+["branch","a part of a tree"]
+],
+questions: [
+{q:"What colour was Leo's balloon?",a:["Blue","Red","Yellow"],correct:1},
+{q:"Where did the balloon get caught?",a:["On a branch","On a fence","On a roof"],correct:0},
+{q:"What did Leo do with the string at the end?",a:["He let it go","He tied it around his wrist","He gave it away"],correct:1}
+]
+},
+
+{
+title: "The Friendly Robot 🤖",
+paragraphs: [
+"Mia loved to build things. One day, she made a little robot from boxes, buttons and old wheels.",
+"She called him Bob.",
+"Bob had two big eyes and a funny smile. Mia put a small red hat on his head.",
+"She pressed a button on his back. Suddenly, his eyes lit up!",
+"\"Hello!\" said Bob in a funny voice.",
+"Mia laughed. \"Can you help me tidy my room?\"",
+"Bob rolled across the floor. He picked up a sock and put it in the toy box.",
+"Then he picked up a book and placed it on the shelf.",
+"\"Good job, Bob!\" said Mia.",
+"But Bob did one funny thing. He picked up Mia's teddy bear and put it on his own head!",
+"Mia laughed so much that she fell onto her bed.",
+"Bob was not just a robot. He was her new best friend."
+],
+words: [
+["build","to make something"],
+["pressed","pushed something with your finger"],
+["tidy","to put things in the right place"]
+],
+questions: [
+{q:"What did Mia make?",a:["A robot","A doll","A toy car"],correct:0},
+{q:"What was the robot called?",a:["Tom","Bob","Max"],correct:1},
+{q:"What did Bob put on his head?",a:["A book","A sock","A teddy bear"],correct:2}
+]
 }
 
-function randomItem(arr){
-  return arr[Math.floor(Math.random() * arr.length)];
-}
-
-// Vocabulary is unlocked as the reading level grows.
-const wordBanks = [
-  {
-    names:["Sam","Mia","Ben","Tom","Ana","Max"],
-    animals:["cat","dog","hen","fox","pig","duck"],
-    places:["park","farm","pond","yard","woods"],
-    things:["red hat","big ball","toy","small bag","red box"],
-    actions:["ran","jumped","played","sang","smiled"],
-    feelings:["glad","happy","kind","brave","calm"],
-    problems:["lost a toy","saw a small bug","heard a loud sound",
-              "found a lost pup","saw a bird in need"]
-  },
-  {
-    names:["Lily","Jack","Ruby","Leo","Ella","Noah"],
-    animals:["rabbit","monkey","turtle","kitten","puppy"],
-    places:["garden","beach","forest","river","hill"],
-    things:["blue kite","green ball","picnic bag","magic key"],
-    actions:["helped","shared","climbed","searched","carried"],
-    feelings:["proud","excited","gentle","cheerful","curious"],
-    problems:["found a lost map","saw a tiny nest",
-              "could not find the path","heard a soft cry"]
-  },
-  {
-    names:["Oliver","Sophie","Harry","Grace","Maya","Ethan"],
-    animals:["dolphin","parrot","squirrel","butterfly","penguin"],
-    places:["mountain","meadow","island","lake","cottage"],
-    things:["wooden box","silver bell","secret note","bright lantern"],
-    actions:["discovered","explored","rescued","followed","collected"],
-    feelings:["delighted","worried","hopeful","surprised","confident"],
-    problems:["found a hidden path","noticed a strange light",
-              "discovered a tiny cave","found a message in a bottle"]
-  },
-  {
-    names:["Isabella","Daniel","Amelia","Lucas","Chloe","Arjun"],
-    animals:["hedgehog","octopus","flamingo","kangaroo","raccoon"],
-    places:["waterfall","village","rainforest","castle","valley"],
-    things:["treasure chest","ancient book","crystal stone","wooden flute"],
-    actions:["investigated","protected","gathered","prepared","rescued"],
-    feelings:["astonished","determined","grateful","delighted","patient"],
-    problems:["found an unusual footprint","noticed a hidden doorway",
-              "heard a mysterious melody","discovered a secret garden"]
-  },
-  {
-    names:["Charlotte","Benjamin","Aarav","Zara","Alexander","Amara"],
-    animals:["chameleon","armadillo","peacock","elephant","polar bear"],
-    places:["mountain village","coral reef","ancient forest",
-            "desert island","snowy valley"],
-    things:["compass","telescope","journal","crystal","treasure map"],
-    actions:["investigated","discovered","organized","journeyed","protected"],
-    feelings:["astonished","determined","thoughtful","courageous","grateful"],
-    problems:["uncovered a forgotten secret","found a mysterious symbol",
-              "discovered an unusual pattern","noticed a hidden passage"]
-  }
 ];
 
-function vocabulary(){
-  const level = getLevel();
+// CHOOSE A STORY WITHOUT RECENT REPETITION
 
-  // Add a new vocabulary bank at each level.
-  const available = wordBanks.slice(
-    0,
-    Math.min(level, wordBanks.length)
+function chooseStory() {
+  let available = stories.filter(
+    (story, index) => !recentStories.includes(index)
   );
 
-  const result = {};
+  // Start a new round when all stories have been used.
+  if (available.length === 0) {
+    recentStories = [];
+    available = stories.map((story, index) => ({
+      story,
+      index
+    }));
+  } else {
+    available = available.map((story) => ({
+      story,
+      index: stories.indexOf(story)
+    }));
+  }
 
-  Object.keys(wordBanks[0]).forEach(key => {
-    result[key] = available.flatMap(bank => bank[key]);
-  });
-
-  return result;
-}
-
-function makeStory(){
-  const words = vocabulary();
-
-  const name = randomItem(words.names);
-  const animal = randomItem(words.animals);
-  const place = randomItem(words.places);
-  const thing = randomItem(words.things);
-  const action = randomItem(words.actions);
-  const feeling = randomItem(words.feelings);
-  const problem = randomItem(words.problems);
-
-  const name2 = randomItem(
-    words.names.filter(n => n !== name)
-  );
-
-  const animalSound = randomItem([
-    "a soft sound",
-    "a loud call",
-    "a happy song",
-    "a tiny squeak"
-  ]);
-
-  const level = getLevel();
-
-  let lines = [
-    `One day, ${name} went to the ${place}.`,
-    `${name} had a ${thing}.`,
-    `The sun was bright and the sky was blue.`,
-    `${name} saw ${name2} near a tree.`,
-    `They saw a ${animal} near the path.`,
-    `Then they ${problem}.`,
-    `${name} felt ${feeling}.`,
-    `${name2} said, "Let us help!"`,
-    `They ${action} and worked as a team.`,
-    `Soon, the little problem was solved.`,
-    `The ${animal} was safe and happy.`,
-    `${name} went home with a big smile.`
+  const chosen = available[
+    Math.floor(Math.random() * available.length)
   ];
 
-  // Higher levels introduce richer sentence structures.
-  if(level >= 3){
-    lines[2] =
-      `The sun was bright, and a cool wind blew through the trees.`;
+  recentStories.push(chosen.index);
 
-    lines[8] =
-      `${name} and ${name2} worked as a team because they wanted to help.`;
-  }
+  // Remember the last 7 stories, even after closing the browser.
+  recentStories = recentStories.slice(-7);
 
-  if(level >= 4){
-    lines[9] =
-      `After some time, their kind plan worked, and the problem was solved.`;
-  }
+  try {
+    localStorage.setItem(
+      "recentStories",
+      JSON.stringify(recentStories)
+    );
+  } catch {}
 
-  if(level >= 5){
-    lines[11] =
-      `${name} went home with a big smile, proud of the kind thing they had done.`;
-  }
-
-  // Every second level after level 5 adds a richer story detail.
-  if(level >= 6){
-    const connectors = [
-      "Although the task was hard,",
-      "Even though the path was long,",
-      "While the wind was blowing,",
-      "Because they stayed calm,"
-    ];
-
-    const connector = randomItem(connectors);
-
-    lines[7] =
-      `${connector} ${name} and ${name2} did not give up.`;
-  }
-
-  return {
-    title: randomItem([
-      `${name}'s Big Day`,
-      `A Day in the ${place}`,
-      `The Kind ${animal}`,
-      `${name} and the ${thing}`,
-      `A Happy Adventure`
-    ]),
-    lines
-  };
+  return chosen.story;
 }
 
-function displayStory(){
-  const story = makeStory();
+// DISPLAY THE STORY
 
-  $("storyTitle").textContent = story.title;
+function displayStory() {
+  currentStory = chooseStory();
+  currentStoryCompleted = false;
+  answeredQuestions = 0;
+  correctAnswers = 0;
+
+  $("storyTitle").textContent = currentStory.title;
 
   $("story").innerHTML = "";
 
-  story.lines.forEach((line,index) => {
+  currentStory.paragraphs.forEach(paragraph => {
     const p = document.createElement("p");
-    p.textContent = `${index + 1}. ${line}`;
+    p.textContent = paragraph;
     $("story").appendChild(p);
   });
 
-  currentStoryCompleted = false;
+  $("vocabulary").innerHTML = "";
+
+  currentStory.words.forEach(word => {
+    const div = document.createElement("div");
+    div.className = "word";
+
+    const strong = document.createElement("strong");
+    strong.textContent = word[0] + " ";
+
+    const explanation = document.createElement("span");
+    explanation.textContent = "— " + word[1];
+
+    div.append(strong, explanation);
+    $("vocabulary").appendChild(div);
+  });
 
   $("complete").disabled = false;
+  $("complete").textContent = "✅ I finished this story";
+
   $("feedback").textContent = "Enjoy your story! 😊";
 
-  $("complete").textContent = "✅ I finished this story";
+  $("quiz").classList.add("hidden");
+  $("questions").innerHTML = "";
+  $("quizFeedback").textContent = "";
 }
 
+// QUIZ
+
+function showQuiz() {
+  $("quiz").classList.remove("hidden");
+  $("questions").innerHTML = "";
+
+  currentStory.questions.forEach((question, index) => {
+    const box = document.createElement("div");
+    box.className = "question";
+
+    const title = document.createElement("p");
+    title.textContent = `${index + 1}. ${question.q}`;
+    box.appendChild(title);
+
+    question.a.forEach((answer, answerIndex) => {
+      const button = document.createElement("button");
+      button.className = "answer";
+      button.textContent = answer;
+
+      button.addEventListener("click", () => {
+        if (button.disabled) return;
+
+        const buttons = box.querySelectorAll(".answer");
+
+        buttons.forEach((b, i) => {
+          b.disabled = true;
+
+          if (i === question.correct) {
+            b.classList.add("correct");
+          }
+        });
+
+        if (answerIndex === question.correct) {
+          correctAnswers++;
+          $("quizFeedback").textContent =
+            "Great answer! ⭐";
+        } else {
+          button.classList.add("wrong");
+          $("quizFeedback").textContent =
+            "Good try! Let's learn from the story. 😊";
+        }
+
+        answeredQuestions++;
+
+        if (answeredQuestions === 3) {
+          $("quizFeedback").textContent =
+            `You got ${correctAnswers} out of 3 questions right! 🌟`;
+        }
+      });
+
+      box.appendChild(button);
+    });
+
+    $("questions").appendChild(box);
+  });
+}
+
+// COMPLETE STORY
+
 $("complete").addEventListener("click", () => {
-  if(currentStoryCompleted) return;
+  if (currentStoryCompleted) return;
 
   completed++;
 
-  localStorage.setItem("storyCompleted", completed);
+  try {
+    localStorage.setItem("storyCompleted", completed);
+  } catch {}
 
   currentStoryCompleted = true;
 
@@ -408,18 +794,24 @@ $("complete").addEventListener("click", () => {
   $("complete").disabled = true;
   $("complete").textContent = "🎉 Story completed!";
 
-  if(completed % 100 === 0){
+  if (completed % 100 === 0) {
     $("feedback").textContent =
       `🌟 Amazing! You completed 100 more stories! Welcome to Level ${getLevel()}!`;
   } else {
     $("feedback").textContent =
       "🎉 Well done! You are becoming a great reader!";
   }
+
+  showQuiz();
 });
+
+// NEW STORY
 
 $("newStory").addEventListener("click", () => {
   displayStory();
 });
+
+// START GAME
 
 updateProgress();
 displayStory();
