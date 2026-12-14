@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Search Adventure | Reading & Brain Games</title>
+<style>
+html{font-size:120%}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:14px;background:linear-gradient(135deg,#fff0a8,#ffd9ec);font-family:"Trebuchet MS",Arial,sans-serif;color:#263238}
+.game{width:min(100%,760px);background:#fff;border-radius:28px;padding:24px;text-align:center;box-shadow:0 12px 35px #7546bd22}
+h1{color:#7546bd;margin:0;font-size:1.9rem}.sub{color:#68717c;margin:7px 0 18px}
+button{border:0;border-radius:13px;padding:12px 16px;color:#fff;background:#7546bd;font-size:.95rem;font-weight:bold;cursor:pointer;margin:4px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.hidden{display:none!important}
+.player-picker{padding:10px 0 4px}.player-picker h2{color:#7546bd;margin:18px 0 10px;font-size:1.4rem}
+.player-list{display:grid;gap:10px;margin:18px 0}.player-choice{width:100%;margin:0;background:#f5f0ff;color:#7546bd;border:2px solid #e6dcf5;text-align:left;padding:14px 16px}
+.player-empty{color:#7b8490;margin:25px 0}.player-divider{border:0;border-top:1px solid #eee8f3;margin:22px 0}
+.add-player-input{width:100%;border:2px solid #e3dfeb;border-radius:13px;padding:13px;font:inherit;text-align:center;margin-bottom:9px}
+.add-player-button{width:100%;margin:0}#playerMessage{color:#b34c4c;min-height:1.2em;font-size:.85rem}
+.player-note,.note{color:#89919a;font-size:.8rem;line-height:1.5}
+.player-topline{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.player-greeting{color:#7546bd;font-weight:bold;text-align:left}#changePlayer{margin:0;padding:8px 11px;font-size:.78rem;background:#eee8f8;color:#7546bd}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:#f5f0ff;padding:11px;border-radius:13px;font-size:.82rem}.stat strong{display:block;font-size:1.35rem;margin-top:4px}
+.level{color:#7546bd;font-weight:bold;margin:12px}.progress-track{background:#eee8f8;height:10px;border-radius:20px;overflow:hidden;margin:10px 0 18px}
+.progress-fill{height:100%;width:0;background:#9b75d5;transition:width .3s}
+.exercise-title{color:#b36a13;font-size:1.35rem;font-weight:bold;margin:14px 0 6px}
+.instructions{background:#fff9e9;border-radius:14px;padding:12px;margin:10px 0 14px;line-height:1.5}
+.puzzle-wrap{overflow-x:auto;padding:4px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(var(--grid-size,12),minmax(0,1fr));gap:3px;width:min(100%,590px);margin:0 auto;touch-action:pan-y;user-select:none}
+.cell{aspect-ratio:1;min-width:0;border-radius:5px;background:#f5f0ff;color:#353044;border:1px solid #e6def3;display:grid;place-items:center;font-weight:bold;font-size:clamp(.65rem,2.6vw,1rem);cursor:pointer;padding:0;margin:0;touch-action:none;overscroll-behavior:contain;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.cell.selected{background:#ffe39b!important;border-color:#e3a52d!important;color:#4a3510!important;outline:2px solid #e3a52d;z-index:1}
+.cell.found{color:#fff;border-color:transparent}
+.words-panel{background:#f7f4ff;border-radius:16px;padding:14px;margin:12px 0;text-align:left}
+.words-panel h3{margin:0 0 10px;color:#7546bd;text-align:center}
+.word-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.word-chip{border-radius:10px;background:white;padding:8px 6px;text-align:center;font-size:.8rem;font-weight:bold;border:2px solid #eee8f8;min-width:0;overflow-wrap:anywhere}
+.word-chip.found{text-decoration:line-through;text-decoration-thickness:2px;color:#fff}
+.word-chip small{display:block;font-weight:normal;font-size:.68rem;opacity:.9}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;margin:10px 0}
+#nextExercise{background:#e08b27}#hint{background:#159b7b}
+#feedback{min-height:28px;font-weight:bold;margin:10px 0}
+.activity-log{background:#f7f4ff;border-radius:16px;padding:14px;margin:15px 0;text-align:left}
+.activity-log h3{color:#7546bd;margin:0 0 8px}#recentLog{margin:0;padding-left:20px;line-height:1.7}
+@media(max-width:480px){.game{padding:16px}.stats{grid-template-columns:1fr 1fr}.grid{gap:2px}.word-list{grid-template-columns:repeat(2,minmax(0,1fr))}.cell{border-radius:3px}}
+</style>
+</head>
+<body>
+<main class="game">
+<section class="player-picker" id="playerPicker">
+<h1>🔎 Word Search Adventure 🌈</h1>
+<p class="sub">Find, tap, and color at least 20 hidden words in every puzzle!</p>
+<h2>Who's playing today?</h2>
+<div class="player-list" id="playerList"></div>
+<p class="player-empty hidden" id="noPlayers">No readers yet. Add a reader to begin!</p>
+<hr class="player-divider">
+<h2>Add a reader</h2>
+<input class="add-player-input" id="newPlayerName" maxlength="30" placeholder="Enter reader's name" autocomplete="off">
+<button class="add-player-button" id="addPlayer">Add reader</button>
+<p id="playerMessage" aria-live="polite"></p>
+<p class="player-note">Your puzzles and progress are saved separately for each reader.</p>
+</section>
+<section id="gameContent" class="hidden">
+<div class="player-topline"><div class="player-greeting" id="playerGreeting"></div><button id="changePlayer">Change reader</button></div>
+<h1>🔎 Word Search Adventure 🌈</h1>
+<p class="sub">A never-ending collection of word hunts for curious minds ages 7–10.</p>
+<div class="stats">
+<div class="stat">📅 Puzzles today<strong id="todayCount">0</strong></div>
+<div class="stat">🏆 All-time puzzles<strong id="allCount">0</strong></div>
+<div class="stat">⭐ Level<strong id="levelCount">1</strong></div>
+</div>
+<div class="level" id="levelLabel">LEVEL 1 · WORD EXPLORER</div>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+<div class="exercise-title" id="puzzleTitle"></div><div class="level" id="difficultyLabel"></div>
+<div class="instructions">Find all the hidden words (at least 20 in every puzzle). Tap each letter in order, or tap the first and last letters. Each tap is handled immediately. In the first 100 puzzles, words are short and go across or down only. Tap each letter in order or tap the first and last letters. The letter grid will not scroll while you tap. Each found word gets its own color!</div>
+<div class="puzzle-wrap"><div class="grid" id="grid" aria-label="Word search puzzle"></div></div>
+<section class="words-panel"><h3>📝 Words to find <span id="foundCount">0/24</span></h3><div class="word-list" id="wordList"></div></section>
+<div class="actions"><button id="hint">💡 Give me a hint</button><button id="clearSelection">Clear selection</button><button id="nextExercise">✨ New puzzle</button></div>
+<div id="feedback" aria-live="polite">You can do it! Find one word at a time. 😊</div>
+<section class="activity-log"><h3>📚 Recent puzzles</h3><ul id="recentLog"><li>Completed puzzles will appear here.</li></ul></section>
+<p class="note">Every puzzle contains at least 20 words. New puzzles are generated as you go, with fresh word combinations and letter placements. Your progress is saved on this device.</p>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const PLAYERS_KEY="storyAdventurePlayers", ACTIVE_KEY="storyAdventureActivePlayer";
+let players=[],activePlayer=null;
+try{const saved=JSON.parse(localStorage.getItem(PLAYERS_KEY)||"[]");players=Array.isArray(saved)?saved:[]}catch{}
+let activeId="";try{activeId=localStorage.getItem(ACTIVE_KEY)||""}catch{}
+activePlayer=players.find(p=>p.id===activeId)||null;
+function pkey(k){return `storyAdventure_${activePlayer.id}_wordSearch_${k}`}
+function get(k){try{return localStorage.getItem(pkey(k))}catch{return null}}
+function set(k,v){try{localStorage.setItem(pkey(k),String(v))}catch{}}
+function num(k){const n=Number(get(k));return Number.isFinite(n)&&n>=0?Math.floor(n):0}
+function today(){const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`}
+function renderPlayers(){
+ const list=$("playerList");list.innerHTML="";$("noPlayers").classList.toggle("hidden",players.length>0);
+ players.forEach(p=>{const b=document.createElement("button");b.className="player-choice";b.textContent="👤 "+p.name;b.onclick=()=>selectPlayer(p);list.appendChild(b)});
+}
+function selectPlayer(p){activePlayer=p;try{localStorage.setItem(ACTIVE_KEY,p.id)}catch{};$("playerPicker").classList.add("hidden");$("gameContent").classList.remove("hidden");$("playerGreeting").textContent=`Hello, ${p.name}! Ready for a word hunt?`;loadStats();newPuzzle()}
+function addPlayer(){
+ const name=$("newPlayerName").value.trim();if(!name){$("playerMessage").textContent="Please enter a name first.";return}
+ let p=players.find(x=>x.name.toLowerCase()===name.toLowerCase());
+ if(!p){p={id:`reader_${Date.now()}_${Math.random().toString(36).slice(2,7)}`,name};players.push(p);try{localStorage.setItem(PLAYERS_KEY,JSON.stringify(players))}catch{}}
+ $("newPlayerName").value="";$("playerMessage").textContent="";renderPlayers();selectPlayer(p);
+}
+$("addPlayer").onclick=addPlayer;$("newPlayerName").addEventListener("keydown",e=>{if(e.key==="Enter")addPlayer()});
+$("changePlayer").onclick=()=>{$("gameContent").classList.add("hidden");$("playerPicker").classList.remove("hidden");renderPlayers()};
+renderPlayers();
+
+const themes=[
+["Animals",["CAT","DOG","COW","PIG","HEN","DUCK","FROG","FISH","BIRD","BEAR","LION","TIGER","MOUSE","HORSE","SHEEP","GOAT","PANDA","ZEBRA","WHALE","SNAIL","SNAKE","LAMB","DEER","KITTEN"]],
+["At Home",["BED","CUP","MUG","RUG","SOFA","DOOR","LAMP","BOOK","BOWL","PLATE","SPOON","CLOCK","CHAIR","TABLE","WINDOW","TOWEL","SOAP","PILLOW","BLANKET","BRUSH","PLANT","SHELF","BROOM","BAG"]],
+["Food",["EGG","JAM","MILK","RICE","CAKE","SOUP","BREAD","APPLE","GRAPE","MANGO","PEACH","LEMON","PIZZA","PASTA","SALAD","CANDY","HONEY","CARROT","BEANS","CORN","MELON","BERRY","TOAST","JUICE"]],
+["Nature",["SUN","SKY","SEA","TREE","LEAF","RAIN","WIND","SNOW","STAR","MOON","ROCK","SAND","GRASS","CLOUD","RIVER","OCEAN","FLOWER","BEACH","STONE","PLANT","FIELD","WOODS","POND","BLOOM"]],
+["School",["PEN","INK","MAP","ART","MATH","BOOK","DESK","BELL","READ","DRAW","WRITE","CLASS","PAPER","RULER","CRAYON","PENCIL","ERASER","GLUE","PAINT","TEACHER","STUDENT","LESSON","BOARD","BAG"]],
+["Colors and Shapes",["RED","BLUE","PINK","GOLD","GRAY","GREEN","BLACK","WHITE","ROUND","OVAL","CIRCLE","SQUARE","HEART","STAR","TRIANGLE","PURPLE","ORANGE","YELLOW","BROWN","SHAPE","LINE","POINT","CUBE","CONE"]],
+["Play Time",["BALL","DOLL","KITE","GAME","TOY","CARD","CARS","BIKE","RACE","JUMP","SKIP","SING","DANCE","SWING","SLIDE","BLOCKS","PUZZLE","TRAIN","DRUM","PIANO","CHASE","HIDE","SEEK","SCOOTER"]],
+["Kind Words",["HUG","HELP","CARE","LOVE","KIND","NICE","SMILE","SHARE","TRUST","THANKS","HAPPY","BRAVE","GENTLE","HONEST","FRIEND","POLITE","PLEASE","WELCOME","LISTEN","GIVING","LAUGH","PEACE","FAIR","TEAM"]]
+];
+const COLORS=[
+ "#e85d75","#3487d5","#159b7b","#9b59b6","#e08b27","#2878a8",
+ "#b64b9b","#668c27","#d05b35","#5264bd","#b17a16","#258d91",
+ "#8757bd","#d04d61","#477c43","#98612e","#4776b8","#bd4c8c",
+ "#638d27","#7c60aa","#c45b9a","#3f8fbd","#a56b35","#5a9b63"
+];
+let puzzleWords=[], placements=[], found=new Map(), selectedStart=null, puzzleNumber=1, dragSelecting=false, currentTheme="";
+let SIZE=12;
+let DIRS=[[0,1],[1,0]]; // First 100 completed puzzles: simple words, across and down only.
+function setDifficulty(){
+ const completed=num("all");
+ if(completed<100){
+  SIZE=14; DIRS=[[0,1],[1,0]];
+  $("difficultyLabel").textContent="STARTER MODE · SHORT WORDS · ACROSS & DOWN";
+ }else if(completed<200){
+  SIZE=15; DIRS=[[0,1],[1,0],[1,1]];
+  $("difficultyLabel").textContent="LEVEL 2 · A FEW LONGER WORDS · DIAGONALS";
+ }else{
+  SIZE=17; DIRS=[[0,1],[1,0],[0,-1],[-1,0],[1,1],[-1,-1],[1,-1],[-1,1]];
+  $("difficultyLabel").textContent="LEVEL 3 · WORDS CAN GO IN ANY DIRECTION";
+ }
+}
+function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function makeGrid(words){
+ for(let attempt=0;attempt<100;attempt++){
+  let g=Array.from({length:SIZE},()=>Array(SIZE).fill(""));
+  let placed=[];
+  for(const word of [...words].sort((a,b)=>b.length-a.length)){
+   let options=[];
+   for(let r=0;r<SIZE;r++)for(let c=0;c<SIZE;c++)for(const [dr,dc] of DIRS){
+    let er=r+(word.length-1)*dr,ec=c+(word.length-1)*dc;
+    if(er<0||er>=SIZE||ec<0||ec>=SIZE)continue;
+    let ok=true;for(let i=0;i<word.length;i++){let ch=g[r+i*dr][c+i*dc];if(ch&&ch!==word[i]){ok=false;break}}
+    if(ok)options.push({r,c,dr,dc});
+   }
+   if(!options.length)break;
+   const p=options[Math.floor(Math.random()*options.length)];
+   for(let i=0;i<word.length;i++)g[p.r+i*p.dr][p.c+i*p.dc]=word[i];
+   placed.push({...p,word});
+  }
+  if(placed.length===words.length){
+   for(let r=0;r<SIZE;r++)for(let c=0;c<SIZE;c++)if(!g[r][c])g[r][c]=String.fromCharCode(65+Math.floor(Math.random()*26));
+   return {grid:g,placed};
+  }
+ }
+ throw new Error("Could not place words");
+}
+function newPuzzle(){
+ setDifficulty();
+ const theme=themes[(puzzleNumber-1)%themes.length];currentTheme=theme[0];
+ const completed=num("all");
+ const maxLength=completed<100?6:(completed<200?8:20);
+ const pool=shuffle(theme[1].filter(w=>w.length<=maxLength));
+ puzzleWords=pool.sort();
+ const built=makeGrid(puzzleWords);placements=built.placed;found=new Map();selectedStart=null;
+ $("puzzleTitle").textContent=`Puzzle ${puzzleNumber}: ${currentTheme}`;
+ renderGrid(built.grid);renderWordList();$("feedback").textContent="Find all the words. Each one will light up in a different color!";
+ $("hint").disabled=false;$("foundCount").textContent=`0/${puzzleWords.length}`;
+}
+function renderGrid(grid){
+ const el=$("grid");
+ el.innerHTML="";
+ el.style.setProperty("--grid-size",SIZE);
+ grid.forEach((row,r)=>row.forEach((letter,c)=>{
+  const cell=document.createElement("button");
+  cell.type="button";cell.className="cell";cell.textContent=letter;
+  cell.dataset.r=String(r);cell.dataset.c=String(c);
+  el.appendChild(cell);
+ }));
+}
+$("grid").addEventListener("click",event=>{
+ const cell=event.target.closest(".cell");
+ if(!cell || !$("grid").contains(cell))return;
+ event.preventDefault();
+ tapCell(Number(cell.dataset.r),Number(cell.dataset.c));
+});
+function renderWordList(){
+ const el=$("wordList");el.innerHTML="";
+ puzzleWords.forEach(w=>{const chip=document.createElement("div");chip.className="word-chip";chip.id="word_"+w;chip.textContent=w;el.appendChild(chip)});
+}
+function cellAt(r,c){return $("grid").querySelector(`.cell[data-r="${r}"][data-c="${c}"]`)}
+function tapCell(r,c){
+ if(found.size===puzzleWords.length)return;
+ if(!selectedStart){
+  selectedStart={r,c};clearHighlights();cellAt(r,c).classList.add("selected");
+  $("feedback").textContent=`Start at ${cellAt(r,c).textContent}. Click the final letter or each letter in order.`;
+  return;
+ }
+ const first=selectedStart,dr=r-first.r,dc=c-first.c;
+ if(dr===0&&dc===0){
+  selectedStart=null;clearHighlights();$("feedback").textContent="Selection cleared.";return;
+ }
+ if(!(dr===0||dc===0||Math.abs(dr)===Math.abs(dc))){
+  selectedStart={r,c};clearHighlights();cellAt(r,c).classList.add("selected");
+  $("feedback").textContent="Choose letters in one straight line. New starting point selected.";return;
+ }
+ const count=Math.max(Math.abs(dr),Math.abs(dc))+1,sr=Math.sign(dr),sc=Math.sign(dc);
+ let letters="",cells=[];
+ for(let i=0;i<count;i++){
+  const rr=first.r+i*sr,cc=first.c+i*sc,node=cellAt(rr,cc);
+  if(!node)return;
+  letters+=node.textContent;cells.push({r:rr,c:cc});
+ }
+ const reverse=letters.split("").reverse().join("");
+ const exact=puzzleWords.find(w=>!found.has(w)&&(w===letters||w===reverse));
+ const longerPrefix=puzzleWords.some(w=>!found.has(w)&&w.length>letters.length&&
+   (w.startsWith(letters)||w.startsWith(reverse)));
+ // If this is both a complete short word and the beginning of a longer word,
+ // keep selecting so the longer word can be completed.
+ if(exact && !longerPrefix){
+  selectedStart=null;clearHighlights();
+  const color=COLORS[found.size%COLORS.length];found.set(exact,{color,cells});paintFound();
+  $("feedback").textContent=`Great job! You found ${exact}!`;
+  $("foundCount").textContent=`${found.size}/${puzzleWords.length}`;
+  if(found.size===puzzleWords.length)finishPuzzle();
+  return;
+ }
+ const prefix=puzzleWords.some(w=>!found.has(w)&&(w.startsWith(letters)||w.startsWith(reverse)));
+ if(prefix){
+  clearHighlights();cells.forEach(pos=>cellAt(pos.r,pos.c).classList.add("selected"));
+  $("feedback").textContent=`Selected ${letters}. Keep going, or click the last letter.`;return;
+ }
+ if(exact){
+  selectedStart=null;clearHighlights();
+  const color=COLORS[found.size%COLORS.length];found.set(exact,{color,cells});paintFound();
+  $("feedback").textContent=`Great job! You found ${exact}!`;
+  $("foundCount").textContent=`${found.size}/${puzzleWords.length}`;
+  if(found.size===puzzleWords.length)finishPuzzle();
+  return;
+ }
+ selectedStart={r,c};clearHighlights();cellAt(r,c).classList.add("selected");
+ $("feedback").textContent=`${letters} is not a word in this puzzle. Try another line.`;
+}
+function clearHighlights(){document.querySelectorAll(".cell.selected").forEach(x=>x.classList.remove("selected"))}
+function highlightTry(cells){cells.forEach(p=>cellAt(p.r,p.c).classList.add("selected"));setTimeout(clearHighlights,450)}
+function paintFound(){
+ document.querySelectorAll(".cell").forEach(c=>{c.classList.remove("found");c.style.background="";c.style.color="";c.style.borderColor=""});
+ for(const [word,item] of found){
+  item.cells.forEach(p=>{const c=cellAt(p.r,p.c);c.classList.add("found");c.style.background=item.color;c.style.color="#fff"});
+  const chip=$("word_"+word);chip.classList.add("found");chip.style.background=item.color;chip.style.borderColor=item.color;chip.style.textDecorationColor="#fff";chip.innerHTML=`${word}<small>FOUND ✓</small>`;
+ }
+}
+function finishPuzzle(){
+ const all=num("all")+1;set("all",all);
+ const day=today();let count=num("today");if(get("day")!==day){count=0;set("day",day)}set("today",count+1);
+ const logs=JSON.parse(get("logs")||"[]");logs.unshift({name:`${currentTheme} · Puzzle ${puzzleNumber}`,date:day});set("logs",JSON.stringify(logs.slice(0,5)));
+ loadStats();$("feedback").textContent="🎉 Amazing! You found every word. Ready for another puzzle?";
+ $("hint").disabled=true;
+}
+function loadStats(){
+ let all=num("all"),day=today(),daily=get("day")===day?num("today"):0;
+ $("todayCount").textContent=daily;$("allCount").textContent=all;
+ const level=Math.floor(all/10)+1;$("levelCount").textContent=level;
+ const names=["WORD EXPLORER","LETTER DETECTIVE","VOCABULARY STAR","PUZZLE MASTER","WORD WIZARD"];
+ $("levelLabel").textContent=`LEVEL ${level} · ${names[Math.min(level-1,names.length-1)]}`;
+ $("progressFill").style.width=`${(all%10)*10}%`;
+ const logs=JSON.parse(get("logs")||"[]");$("recentLog").innerHTML=logs.length?logs.map(x=>`<li>${escapeHtml(x.name)} <small>(${x.date})</small></li>`).join(""):"<li>Completed puzzles will appear here.</li>";
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("clearSelection").onclick=()=>{selectedStart=null;clearHighlights();$("feedback").textContent="Selection cleared. Tap a first letter to begin."};
+$("nextExercise").onclick=()=>{if(found.size<puzzleWords.length){if(!confirm("Start a new puzzle? Your current puzzle will not count as completed."))return}puzzleNumber++;newPuzzle()};
+$("hint").onclick=()=>{
+ const remaining=puzzleWords.filter(w=>!found.has(w));if(!remaining.length)return;
+ const w=remaining[Math.floor(Math.random()*remaining.length)],p=placements.find(x=>x.word===w);
+ $("feedback").textContent=`💡 Hint: ${w} starts at row ${p.r+1}, column ${p.c+1}. Look ${p.dr===0?"across":p.dc===0?"down":"diagonally"}!`;
+};
+</script>
+</body></html>
