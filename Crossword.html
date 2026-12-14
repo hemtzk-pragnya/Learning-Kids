@@ -72,10 +72,9 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <div class="level" id="levelLabel">LEVEL 1 · WORD EXPLORER</div>
 <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
 <div class="exercise-title" id="puzzleTitle"></div><div class="level" id="difficultyLabel"></div>
-<div class="instructions">Find all the hidden words (at least 20 in every puzzle). Tap each letter in order, or tap the first and last letters. Each tap is handled immediately. In the first 100 puzzles, words are short and go across or down only. Tap each letter in order or tap the first and last letters. The letter grid will not scroll while you tap. Each found word gets its own color!</div>
 <div class="puzzle-wrap"><div class="grid" id="grid" aria-label="Word search puzzle"></div></div>
 <section class="words-panel"><h3>📝 Words to find <span id="foundCount">0/24</span></h3><div class="word-list" id="wordList"></div></section>
-<div class="actions"><button id="hint">💡 Give me a hint</button><button id="clearSelection">Clear selection</button><button id="nextExercise">✨ New puzzle</button></div>
+<div class="actions"><button id="clearSelection">Clear selection</button><button id="nextExercise">✨ New puzzle</button></div>
 <div id="feedback" aria-live="polite">You can do it! Find one word at a time. 😊</div>
 <section class="activity-log"><h3>📚 Recent puzzles</h3><ul id="recentLog"><li>Completed puzzles will appear here.</li></ul></section>
 <p class="note">Every puzzle contains at least 20 words. New puzzles are generated as you go, with fresh word combinations and letter placements. Your progress is saved on this device.</p>
@@ -174,8 +173,7 @@ function newPuzzle(){
  puzzleWords=pool.sort();
  const built=makeGrid(puzzleWords);placements=built.placed;found=new Map();selectedStart=null;
  $("puzzleTitle").textContent=`Puzzle ${puzzleNumber}: ${currentTheme}`;
- renderGrid(built.grid);renderWordList();$("feedback").textContent="Find all the words. Each one will light up in a different color!";
- $("hint").disabled=false;$("foundCount").textContent=`0/${puzzleWords.length}`;
+ renderGrid(built.grid);renderWordList();$("feedback").textContent="Find all the words. Each one will light up in a different color!";$("foundCount").textContent=`0/${puzzleWords.length}`;
 }
 function renderGrid(grid){
  const el=$("grid");
@@ -265,7 +263,6 @@ function finishPuzzle(){
  const day=today();let count=num("today");if(get("day")!==day){count=0;set("day",day)}set("today",count+1);
  const logs=JSON.parse(get("logs")||"[]");logs.unshift({name:`${currentTheme} · Puzzle ${puzzleNumber}`,date:day});set("logs",JSON.stringify(logs.slice(0,5)));
  loadStats();$("feedback").textContent="🎉 Amazing! You found every word. Ready for another puzzle?";
- $("hint").disabled=true;
 }
 function loadStats(){
  let all=num("all"),day=today(),daily=get("day")===day?num("today"):0;
@@ -279,10 +276,5 @@ function loadStats(){
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 $("clearSelection").onclick=()=>{selectedStart=null;clearHighlights();$("feedback").textContent="Selection cleared. Tap a first letter to begin."};
 $("nextExercise").onclick=()=>{if(found.size<puzzleWords.length){if(!confirm("Start a new puzzle? Your current puzzle will not count as completed."))return}puzzleNumber++;newPuzzle()};
-$("hint").onclick=()=>{
- const remaining=puzzleWords.filter(w=>!found.has(w));if(!remaining.length)return;
- const w=remaining[Math.floor(Math.random()*remaining.length)],p=placements.find(x=>x.word===w);
- $("feedback").textContent=`💡 Hint: ${w} starts at row ${p.r+1}, column ${p.c+1}. Look ${p.dr===0?"across":p.dc===0?"down":"diagonally"}!`;
-};
 </script>
 </body></html>
