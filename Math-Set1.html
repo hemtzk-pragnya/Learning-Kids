@@ -11,31 +11,37 @@
 body {
   margin: 0;
   min-height: 100vh;
-  padding: 20px;
+  padding: 18px;
   display: flex;
   justify-content: center;
   align-items: center;
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #fff2a8, #ffd8e8);
-  color: #333;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  background: linear-gradient(135deg, #fff3bd, #ffe0ed);
+  color: #40364c;
 }
 
 .card {
   background: white;
   width: 100%;
-  max-width: 540px;
+  max-width: 550px;
   border-radius: 25px;
-  padding: 26px;
-  box-shadow: 0 8px 25px #00000015;
+  padding: 25px;
+  box-shadow: 0 10px 30px #73518b18;
   text-align: center;
+  overflow: hidden;
 }
 
-h1 { color: #7045a5; margin-top: 0; }
-h2 { color: #7045a5; }
+h1 {
+  color: #7650a6;
+  margin: 0 0 8px;
+  font-size: 30px;
+}
+
+h2 { color: #7650a6; }
 
 button, input {
   font: inherit;
-  border-radius: 12px;
+  border-radius: 13px;
   padding: 13px;
 }
 
@@ -46,17 +52,37 @@ button {
   cursor: pointer;
   font-weight: bold;
   margin: 5px;
+  transition: transform .18s, background .18s, box-shadow .18s;
 }
 
-button:hover { background: #684099; }
-button:disabled { opacity: .45; cursor: not-allowed; }
+button:hover {
+  background: #684099;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px #68409925;
+}
+
+button:active { transform: scale(.97); }
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
 
 input {
-  border: 2px solid #ddd;
+  border: 2px solid #e7deef;
   width: 100%;
   margin: 10px 0;
   text-align: center;
   font-size: 20px;
+  outline: none;
+  transition: border .2s, box-shadow .2s;
+}
+
+input:focus {
+  border-color: #a47bd0;
+  box-shadow: 0 0 0 3px #a47bd020;
 }
 
 .primary {
@@ -89,7 +115,7 @@ input {
 .stat {
   background: #fff3d5;
   padding: 12px 5px;
-  border-radius: 12px;
+  border-radius: 13px;
   flex: 1;
   font-size: 13px;
 }
@@ -104,21 +130,23 @@ input {
 .level {
   color: #7045a5;
   font-weight: bold;
-  margin: 15px;
+  margin: 17px;
   font-size: 18px;
 }
 
 .question {
-  font-size: 42px;
+  font-size: 43px;
   font-weight: bold;
   margin: 25px 0;
   color: #49336a;
+  transition: transform .2s;
 }
 
 .feedback {
-  min-height: 28px;
+  min-height: 30px;
   font-weight: bold;
-  margin: 12px 0;
+  margin: 14px 0;
+  color: #7045a5;
 }
 
 .small {
@@ -142,15 +170,15 @@ input {
 
 .target-box {
   background: #f7f0ff;
-  border-radius: 16px;
-  padding: 15px;
+  border-radius: 17px;
+  padding: 16px;
   margin: 18px 0;
 }
 
 .target-heading {
   color: #7045a5;
   font-weight: bold;
-  font-size: 17px;
+  font-size: 18px;
 }
 
 .target-progress {
@@ -164,25 +192,46 @@ input {
 .target-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #9c70d0, #6d45a6);
+  background: linear-gradient(90deg, #c39be9, #7549b3);
   border-radius: 20px;
-  transition: width .3s;
+  transition: width .6s ease;
 }
 
-.target-input-row {
+.reward-box {
+  background: #fff9df;
+  border: 1px solid #f7e9b3;
+  border-radius: 16px;
+  padding: 14px;
+  margin: 16px 0;
+}
+
+.star-count {
+  color: #b17a00;
+  font-weight: bold;
+  font-size: 22px;
+}
+
+.badges {
   display: flex;
-  gap: 7px;
-  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
 }
 
-.target-input-row input {
-  flex: 1;
-  min-width: 0;
-  margin: 5px 0;
+.badge-item {
+  background: #fff;
+  border: 1px solid #f0dfaa;
+  border-radius: 12px;
+  padding: 8px;
+  font-size: 12px;
+  min-width: 75px;
+  animation: popIn .35s ease;
 }
 
-.target-input-row button {
-  margin: 5px 0;
+.badge-item.locked {
+  filter: grayscale(1);
+  opacity: .4;
 }
 
 .review-item {
@@ -205,16 +254,84 @@ hr {
   margin: 22px 0;
 }
 
+/* Animations */
+
+@keyframes popIn {
+  0% { transform: scale(.7); opacity: 0; }
+  70% { transform: scale(1.08); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  35% { transform: translateY(-12px); }
+  65% { transform: translateY(-4px); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+@keyframes celebrate {
+  0% { transform: scale(.8); opacity: 0; }
+  65% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes sparkle {
+  0% { transform: scale(.6) rotate(-15deg); opacity: .4; }
+  50% { transform: scale(1.3) rotate(10deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+.bounce { animation: bounce .55s ease; }
+.shake { animation: shake .4s ease; }
+.pop { animation: popIn .4s ease; }
+.celebrate { animation: celebrate .55s ease; }
+.sparkle { animation: sparkle .6s ease; }
+
+#celebration {
+  position: fixed;
+  inset: 0;
+  background: #49336a88;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 10;
+}
+
+.celebration-card {
+  background: white;
+  border-radius: 24px;
+  padding: 30px 24px;
+  width: 100%;
+  max-width: 360px;
+  box-shadow: 0 15px 45px #0003;
+  animation: celebrate .5s ease;
+}
+
+.celebration-emoji {
+  font-size: 55px;
+  margin-bottom: 10px;
+}
+
+.celebration-card h2 { margin: 8px 0; }
+
 </style>
 </head>
 
 <body>
+
 <div class="card">
 
   <!-- PLAYER SELECTION -->
 
   <section id="playerScreen">
     <h1>Math Adventure! 🌟</h1>
+    <p>Ready for a little math adventure?</p>
     <h2>Who's playing today?</h2>
 
     <div id="playerList" class="player-list"></div>
@@ -230,20 +347,18 @@ hr {
     </button>
 
     <p class="small">
-      Each player has their own saved progress and daily target.
+      Each player has their own level, daily target and rewards.
     </p>
   </section>
 
 
-  <!-- MAIN GAME -->
+  <!-- GAME SCREEN -->
 
   <section id="gameScreen" class="hidden">
 
     <h1>Math Adventure! 🌟</h1>
 
-    <p>
-      Playing as <strong id="playerName"></strong>
-    </p>
+    <p>Playing as <strong id="playerName"></strong></p>
 
     <button class="secondary" onclick="switchPlayer()">
       Switch player
@@ -270,13 +385,9 @@ hr {
 
     <div class="target-box">
 
-      <div class="target-heading">
-        🎯 Daily Target
-      </div>
+      <div class="target-heading">🎯 Daily Target</div>
 
-      <p id="targetText">
-        0 of 20 correct answers
-      </p>
+      <p id="targetText">0 of 20 correct answers</p>
 
       <div class="target-progress">
         <div id="targetFill" class="target-fill"></div>
@@ -286,29 +397,34 @@ hr {
         Keep going! You can do it!
       </p>
 
-      <div class="target-input-row">
-        <input id="targetInput" type="number"
-               min="1" step="1"
-               placeholder="Set your target">
+      <input id="targetInput" type="number"
+             min="1" step="1"
+             placeholder="Set your daily target"
+             onchange="changeTarget()">
 
-        <button onclick="changeTarget()">
-          Set target
-        </button>
+      <p class="small">Change your target anytime. It saves automatically.</p>
+
+    </div>
+
+    <!-- REWARDS -->
+
+    <div class="reward-box">
+      <div class="star-count">
+        ⭐ <span id="starCount">0</span> Lifetime Stars
       </div>
 
+      <div class="small">Your achievements</div>
+
+      <div class="badges" id="badges"></div>
     </div>
 
     <button class="secondary" onclick="showReview()">
       Review answers (<span id="wrongCount">0</span>)
     </button>
 
-    <div class="level" id="level">
-      Level 1
-    </div>
+    <div class="level" id="level">Level 1</div>
 
-    <div class="question" id="question">
-      12 + 15 = ?
-    </div>
+    <div class="question" id="question">12 + 15 = ?</div>
 
     <input id="answerInput" type="number"
            placeholder="Your answer"
@@ -323,11 +439,6 @@ hr {
       You can do it! 💪
     </div>
 
-    <button class="primary" id="nextButton"
-            onclick="nextQuestion()">
-      Next question →
-    </button>
-
     <hr>
 
     <button class="danger primary" onclick="dailyReset()">
@@ -335,12 +446,10 @@ hr {
     </button>
 
     <p class="small">
-      Daily Reset clears today's progress but keeps your level and target.
+      Daily Reset clears today's progress but keeps your level, target and lifetime stars.
     </p>
 
-    <div id="saveStatus">
-      Progress saved on this device
-    </div>
+    <div id="saveStatus">Progress saved on this device</div>
 
   </section>
 
@@ -366,8 +475,7 @@ hr {
       Check answer
     </button>
 
-    <button class="primary" id="backToGameButton"
-            onclick="backToGame()">
+    <button class="primary" onclick="backToGame()">
       ← Back to game
     </button>
 
@@ -380,10 +488,24 @@ hr {
 </div>
 
 
+<!-- CELEBRATION POPUP -->
+
+<div id="celebration" class="hidden">
+  <div class="celebration-card">
+    <div class="celebration-emoji" id="celebrationEmoji">🎉</div>
+    <h2 id="celebrationTitle">Amazing!</h2>
+    <p id="celebrationText">You did it!</p>
+    <button class="primary" onclick="closeCelebration()">
+      Continue playing!
+    </button>
+  </div>
+</div>
+
+
 <script>
 
 /* =================================
-   PLAYER DATA AND STORAGE
+   PLAYER DATA
 ================================= */
 
 const STORAGE_KEY = "mathAdventurePlayers_v2";
@@ -404,6 +526,11 @@ let submitted = false;
 let reviewSubmitted = false;
 
 let dailyTarget = 20;
+let lifetimeStars = 0;
+
+let questionTimer = null;
+let targetCelebrated = false;
+let lastLevel = 1;
 
 
 function loadPlayers() {
@@ -422,17 +549,11 @@ function saveAll() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(players));
 
     const status = document.getElementById("saveStatus");
-
-    if (status) {
-      status.textContent = "Progress saved on this device ✓";
-    }
+    if (status) status.textContent = "Progress saved on this device ✓";
 
   } catch (error) {
     const status = document.getElementById("saveStatus");
-
-    if (status) {
-      status.textContent = "Unable to save progress in this browser.";
-    }
+    if (status) status.textContent = "Unable to save progress in this browser.";
   }
 }
 
@@ -449,7 +570,9 @@ function savePlayer() {
     wrongList,
     current,
     submitted,
-    dailyTarget
+    dailyTarget,
+    lifetimeStars,
+    targetCelebrated
   };
 
   saveAll();
@@ -462,17 +585,12 @@ function savePlayer() {
 
 function renderPlayers() {
   const list = document.getElementById("playerList");
-
   list.innerHTML = "";
 
   Object.entries(players).forEach(([id, player]) => {
-
     const button = document.createElement("button");
-
     button.textContent = "Play as " + player.name;
-
     button.onclick = () => selectPlayer(id);
-
     list.appendChild(button);
   });
 
@@ -495,57 +613,48 @@ function addPlayer() {
   const id = "player_" + Date.now() + "_" +
     Math.floor(Math.random() * 10000);
 
-  players[id] = {
-    name: name,
-    state: null
-  };
+  players[id] = { name, state: null };
 
   input.value = "";
-
   saveAll();
-
   selectPlayer(id);
 }
 
 
 function selectPlayer(id) {
+  if (questionTimer) {
+    clearTimeout(questionTimer);
+    questionTimer = null;
+  }
+
   currentPlayerId = id;
 
   const state = players[id].state;
 
   if (state) {
-
     total = state.total || 0;
     correct = state.correct || 0;
     wrong = state.wrong || 0;
-
     difficulty = state.difficulty || 1;
-
     recent = state.recent || [];
     wrongList = state.wrongList || [];
-
     current = state.current || null;
-
     submitted = state.submitted || false;
-
     dailyTarget = state.dailyTarget || 20;
-
+    lifetimeStars = state.lifetimeStars || 0;
+    targetCelebrated = state.targetCelebrated || false;
   } else {
-
     total = 0;
     correct = 0;
     wrong = 0;
-
     difficulty = 1;
-
     recent = [];
     wrongList = [];
-
-    submitted = false;
-
-    dailyTarget = 20;
-
     current = null;
+    submitted = false;
+    dailyTarget = 20;
+    lifetimeStars = 0;
+    targetCelebrated = false;
   }
 
   if (!current) {
@@ -557,13 +666,12 @@ function selectPlayer(id) {
   document.getElementById("reviewScreen").classList.add("hidden");
   document.getElementById("gameScreen").classList.remove("hidden");
 
-  document.getElementById("playerName").textContent =
-    players[id].name;
-
+  document.getElementById("playerName").textContent = players[id].name;
   document.getElementById("targetInput").value = dailyTarget;
 
   updateStats();
   updateTarget();
+  updateRewards();
   displayQuestion();
 
   savePlayer();
@@ -571,6 +679,18 @@ function selectPlayer(id) {
 
 
 function switchPlayer() {
+  if (questionTimer) {
+    clearTimeout(questionTimer);
+    questionTimer = null;
+
+    // A submitted question has already been recorded.
+    // Move forward so the player doesn't return to a disabled question.
+    if (submitted) {
+      current = makeQuestion();
+      submitted = false;
+    }
+  }
+
   savePlayer();
 
   document.getElementById("gameScreen").classList.add("hidden");
@@ -594,11 +714,7 @@ function randomNumber(min, max) {
   const numbers = [];
 
   for (let i = min; i <= max; i++) {
-
-    // Allowed final digits: 0, 1, 2, 3, 4, 5
-    if (i % 10 <= 5) {
-      numbers.push(i);
-    }
+    if (i % 10 <= 5) numbers.push(i);
   }
 
   return numbers[random(0, numbers.length - 1)];
@@ -606,36 +722,22 @@ function randomNumber(min, max) {
 
 
 function makeQuestion() {
-
   const maxNumber = difficulty === 1 ? 49 : 89;
-
   const operation = Math.random() < 0.5 ? "+" : "-";
 
   let a, b, answer;
 
   if (operation === "+") {
-
     a = randomNumber(10, maxNumber);
-
     b = randomNumber(10, 99 - a);
-
     answer = a + b;
-
   } else {
-
     a = randomNumber(20, 99);
-
     b = randomNumber(10, a - 1);
-
     answer = a - b;
   }
 
-  return {
-    a,
-    b,
-    operation,
-    answer
-  };
+  return { a, b, operation, answer };
 }
 
 
@@ -644,37 +746,32 @@ function makeQuestion() {
 ================================= */
 
 function displayQuestion() {
-
   document.getElementById("question").textContent =
-    current.a + " " + current.operation + " " +
-    current.b + " = ?";
+    current.a + " " + current.operation + " " + current.b + " = ?";
 
   document.getElementById("level").textContent =
     "Level " + difficulty;
 
   document.getElementById("answerInput").value = "";
-
   document.getElementById("answerInput").disabled = submitted;
-
   document.getElementById("submitButton").disabled = submitted;
-
-  document.getElementById("nextButton").disabled = !submitted;
 
   document.getElementById("feedback").textContent =
     submitted ? "Answer recorded!" : "You can do it! 💪";
+
+  document.getElementById("question").classList.remove("bounce", "shake");
+
+  if (!submitted) {
+    document.getElementById("answerInput").focus();
+  }
 }
 
 
 function updateStats() {
-
   document.getElementById("total").textContent = total;
-
   document.getElementById("correct").textContent = correct;
-
   document.getElementById("wrong").textContent = wrong;
-
-  document.getElementById("wrongCount").textContent =
-    wrongList.length;
+  document.getElementById("wrongCount").textContent = wrongList.length;
 }
 
 
@@ -683,30 +780,24 @@ function updateStats() {
 ================================= */
 
 function changeTarget() {
-
   const input = document.getElementById("targetInput");
-
   const newTarget = Number(input.value);
 
-  if (
-    !Number.isSafeInteger(newTarget) ||
-    newTarget < 1
-  ) {
+  if (!Number.isSafeInteger(newTarget) || newTarget < 1) {
     alert("Please enter a whole number greater than zero.");
     input.value = dailyTarget;
     return;
   }
 
   dailyTarget = newTarget;
+  targetCelebrated = correct >= dailyTarget;
 
   updateTarget();
-
   savePlayer();
 }
 
 
 function updateTarget() {
-
   const percentage = Math.min(
     (correct / dailyTarget) * 100,
     100
@@ -721,17 +812,69 @@ function updateTarget() {
   const message = document.getElementById("targetMessage");
 
   if (correct >= dailyTarget) {
-
     message.textContent =
       "🎉 Amazing! Daily target reached! Keep going if you want!";
-
   } else {
-
-    const remaining = dailyTarget - correct;
-
     message.textContent =
-      remaining + " more correct answer(s) to reach your target. 💪";
+      (dailyTarget - correct) +
+      " more correct answer(s) to reach your target. 💪";
   }
+}
+
+
+/* =================================
+   REWARDS AND BADGES
+================================= */
+
+const badgeMilestones = [
+  { stars: 10, emoji: "🥉", name: "Starter" },
+  { stars: 25, emoji: "🥈", name: "Rising Star" },
+  { stars: 50, emoji: "🥇", name: "Math Hero" },
+  { stars: 100, emoji: "🏆", name: "Superstar" },
+  { stars: 250, emoji: "👑", name: "Math Champion" },
+  { stars: 500, emoji: "💎", name: "Math Legend" }
+];
+
+
+function updateRewards() {
+  document.getElementById("starCount").textContent = lifetimeStars;
+
+  const badges = document.getElementById("badges");
+  badges.innerHTML = "";
+
+  badgeMilestones.forEach(badge => {
+    const earned = lifetimeStars >= badge.stars;
+
+    const item = document.createElement("div");
+    item.className = "badge-item" + (earned ? "" : " locked");
+
+    item.innerHTML =
+      "<div style='font-size:23px'>" + badge.emoji + "</div>" +
+      "<strong>" + badge.name + "</strong>" +
+      "<div>" + badge.stars + " stars</div>";
+
+    badges.appendChild(item);
+  });
+}
+
+
+function awardStar() {
+  lifetimeStars++;
+  updateRewards();
+}
+
+
+function showCelebration(emoji, title, message) {
+  document.getElementById("celebrationEmoji").textContent = emoji;
+  document.getElementById("celebrationTitle").textContent = title;
+  document.getElementById("celebrationText").textContent = message;
+
+  document.getElementById("celebration").classList.remove("hidden");
+}
+
+
+function closeCelebration() {
+  document.getElementById("celebration").classList.add("hidden");
 }
 
 
@@ -740,40 +883,41 @@ function updateTarget() {
 ================================= */
 
 function checkAnswer() {
-
-  if (submitted) return;
+  if (submitted || questionTimer) return;
 
   const input = document.getElementById("answerInput");
 
   if (input.value.trim() === "") {
-
     document.getElementById("feedback").textContent =
       "Enter an answer first!";
-
     return;
   }
 
   const userAnswer = Number(input.value);
 
   total++;
-
   submitted = true;
 
+  const questionElement = document.getElementById("question");
+  const feedback = document.getElementById("feedback");
+
+  let message;
+
   if (userAnswer === current.answer) {
-
     correct++;
-
-    document.getElementById("feedback").textContent =
-      "Correct! 🎉 Great job!";
-
+    lifetimeStars++;
     recent.push(true);
 
-  } else {
+    message = "Correct! ⭐ Great job!";
+    feedback.textContent = message;
 
+    questionElement.classList.remove("shake");
+    questionElement.classList.add("bounce");
+
+  } else {
     wrong++;
 
-    document.getElementById("feedback").textContent =
-      "Not quite! The answer is " + current.answer + ".";
+    recent.push(false);
 
     wrongList.push({
       a: current.a,
@@ -782,29 +926,70 @@ function checkAnswer() {
       answer: current.answer
     });
 
-    recent.push(false);
+    message = "Not quite! The correct answer is " + current.answer + ".";
+    feedback.textContent = message;
+
+    questionElement.classList.remove("bounce");
+    questionElement.classList.add("shake");
   }
 
   recent = recent.slice(-10);
 
+  const oldDifficulty = difficulty;
   adjustDifficulty();
+
+  if (difficulty !== oldDifficulty) {
+    feedback.textContent =
+      "🌟 Level up! You've reached Level " + difficulty + "!";
+  }
 
   updateStats();
   updateTarget();
-
-  displaySubmittedState();
-
-  savePlayer();
-}
-
-
-function displaySubmittedState() {
+  updateRewards();
 
   document.getElementById("answerInput").disabled = true;
-
   document.getElementById("submitButton").disabled = true;
 
-  document.getElementById("nextButton").disabled = false;
+  savePlayer();
+
+  const reachedTarget = correct >= dailyTarget && !targetCelebrated;
+
+  if (reachedTarget) {
+    targetCelebrated = true;
+    savePlayer();
+  }
+
+  const leveledUp = difficulty > oldDifficulty;
+
+  questionTimer = setTimeout(() => {
+    questionTimer = null;
+
+    if (!currentPlayerId ||
+        document.getElementById("gameScreen").classList.contains("hidden")) {
+      return;
+    }
+
+    current = makeQuestion();
+    submitted = false;
+
+    displayQuestion();
+    savePlayer();
+
+    if (reachedTarget) {
+      showCelebration(
+        "🎉",
+        "Daily Target Reached!",
+        "Fantastic work! You've reached your goal. You can keep playing!"
+      );
+    } else if (leveledUp) {
+      showCelebration(
+        "🚀",
+        "Level Up!",
+        "Amazing! You're now on Level " + difficulty + "!"
+      );
+    }
+
+  }, 1500);
 }
 
 
@@ -813,32 +998,14 @@ function displaySubmittedState() {
 ================================= */
 
 function adjustDifficulty() {
-
   if (recent.length < 10) return;
 
   const score = recent.filter(Boolean).length;
 
   if (difficulty === 1 && score >= 8) {
-
     difficulty = 2;
-
-    recent = [];
-
-    document.getElementById("feedback").textContent =
-      "Amazing! You've reached Level 2! 🌟";
-
   } else if (difficulty === 2 && score <= 4) {
-
     difficulty = 1;
-
-    recent = [];
-
-    document.getElementById("feedback").textContent =
-      "Let's practice Level 1 a little more! 💪";
-
-  } else {
-
-    recent = [];
   }
 
   document.getElementById("level").textContent =
@@ -846,30 +1013,24 @@ function adjustDifficulty() {
 }
 
 
-function nextQuestion() {
-
-  if (!submitted) return;
-
-  current = makeQuestion();
-
-  submitted = false;
-
-  displayQuestion();
-
-  savePlayer();
-}
-
-
 /* =================================
-   REVIEW WRONG ANSWERS
+   REVIEW ANSWERS
 ================================= */
 
 function showReview() {
+  if (questionTimer) {
+    clearTimeout(questionTimer);
+    questionTimer = null;
+
+    if (submitted) {
+      current = makeQuestion();
+      submitted = false;
+    }
+  }
 
   savePlayer();
 
   document.getElementById("gameScreen").classList.add("hidden");
-
   document.getElementById("reviewScreen").classList.remove("hidden");
 
   renderReview();
@@ -877,26 +1038,20 @@ function showReview() {
 
 
 function renderReview() {
-
   const list = document.getElementById("reviewList");
-
   list.innerHTML = "";
 
   document.getElementById("reviewInput").value = "";
-
   document.getElementById("reviewInput").disabled = false;
-
   document.getElementById("reviewSubmit").disabled = false;
 
   reviewSubmitted = false;
 
   if (!wrongList.length) {
-
     list.innerHTML =
       "<p>🎉 No mistakes to review. Great work!</p>";
 
     document.getElementById("reviewInput").classList.add("hidden");
-
     document.getElementById("reviewSubmit").classList.add("hidden");
 
     document.getElementById("reviewFeedback").textContent =
@@ -906,13 +1061,10 @@ function renderReview() {
   }
 
   document.getElementById("reviewInput").classList.remove("hidden");
-
   document.getElementById("reviewSubmit").classList.remove("hidden");
 
   wrongList.forEach((item, index) => {
-
     const div = document.createElement("div");
-
     div.className = "review-item";
 
     div.textContent =
@@ -929,40 +1081,32 @@ function renderReview() {
 
 
 function checkReviewAnswer() {
-
   if (reviewSubmitted || !wrongList.length) return;
 
   const input = document.getElementById("reviewInput");
 
   if (input.value.trim() === "") {
-
     document.getElementById("reviewFeedback").textContent =
       "Enter an answer first!";
-
     return;
   }
 
   const item = wrongList[0];
-
   const answer = Number(input.value);
 
   total++;
-
   reviewSubmitted = true;
 
   if (answer === item.answer) {
-
     correct++;
-
+    lifetimeStars++;
     wrongList.shift();
 
     document.getElementById("reviewFeedback").textContent =
-      "Correct! 🎉 You fixed that mistake!";
+      "Correct! ⭐ You fixed that mistake!";
 
   } else {
-
     wrong++;
-
     wrongList.push(wrongList.shift());
 
     document.getElementById("reviewFeedback").textContent =
@@ -971,13 +1115,12 @@ function checkReviewAnswer() {
 
   updateStats();
   updateTarget();
+  updateRewards();
 
   input.disabled = true;
-
   document.getElementById("reviewSubmit").disabled = true;
 
   const next = document.createElement("p");
-
   next.className = "small";
 
   next.textContent = wrongList.length
@@ -991,13 +1134,12 @@ function checkReviewAnswer() {
 
 
 function backToGame() {
-
   document.getElementById("reviewScreen").classList.add("hidden");
-
   document.getElementById("gameScreen").classList.remove("hidden");
 
   updateStats();
   updateTarget();
+  updateRewards();
   displayQuestion();
 
   savePlayer();
@@ -1009,7 +1151,6 @@ function backToGame() {
 ================================= */
 
 function dailyReset() {
-
   const confirmed = confirm(
     "Start a fresh day?\n\n" +
     "This will clear:\n" +
@@ -1017,35 +1158,38 @@ function dailyReset() {
     "• Current question\n" +
     "• Review questions\n" +
     "• Recent answer history\n\n" +
-    "Your current level and daily target will be kept."
+    "Your level, daily target and lifetime stars will be kept."
   );
 
   if (!confirmed) return;
 
-  // Clear daily statistics.
+  if (questionTimer) {
+    clearTimeout(questionTimer);
+    questionTimer = null;
+  }
+
   total = 0;
   correct = 0;
   wrong = 0;
 
-  // Clear review questions and current question history.
   wrongList = [];
   recent = [];
 
-  // Preserve difficulty and dailyTarget.
   submitted = false;
+  targetCelebrated = false;
 
-  // Generate a fresh question at the preserved level.
+  // Keep difficulty, target and lifetime stars.
   current = makeQuestion();
 
   updateStats();
   updateTarget();
+  updateRewards();
   displayQuestion();
-
-  savePlayer();
 
   document.getElementById("feedback").textContent =
     "🌟 A fresh day! Let's start again!";
 
+  savePlayer();
 }
 
 
@@ -1056,6 +1200,5 @@ function dailyReset() {
 loadPlayers();
 
 </script>
-
 </body>
 </html>
