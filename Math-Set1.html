@@ -560,11 +560,23 @@ function renderPlayers() {
 function addPlayer() {
 
   const input = document.getElementById("newPlayerName");
-
   const name = input.value.trim();
 
   if (!name) {
     alert("Please enter a player's name.");
+    return;
+  }
+
+  // Prevent duplicate names, ignoring capitalization and extra spaces.
+  const normalizedName = name.replace(/\s+/g, " ").toLowerCase();
+
+  const duplicate = Object.values(players).some(player =>
+    player.name.replace(/\s+/g, " ").trim().toLowerCase() === normalizedName
+  );
+
+  if (duplicate) {
+    alert("This player already exists! Please select their existing profile.");
+    input.value = "";
     return;
   }
 
