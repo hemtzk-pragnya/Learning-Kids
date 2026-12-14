@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telugu Grandma Stories</title>
+
+<style>
+html { font-size: 120%; } /* Increase all rem-based text by 20% */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: linear-gradient(135deg,#fff0a8,#ffd9ec);
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  color: #263238;
+}
+
+.game {
+  width: min(100%, 680px);
+  background: white;
+  border-radius: 28px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 12px 35px #7546bd22;
+}
+
+h1 {
+  color: #7546bd;
+  margin: 0;
+  font-size: 2rem;
+}
+
+.sub {
+  color: #68717c;
+  margin: 7px 0 18px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.stat {
+  background: #f5f0ff;
+  padding: 12px;
+  border-radius: 13px;
+  font-size: .9rem;
+}
+
+.stat strong {
+  display: block;
+  font-size: 1.4rem;
+  margin-top: 5px;
+}
+
+.level {
+  color: #7546bd;
+  font-weight: bold;
+  margin: 15px;
+}
+
+.progress-track {
+  background: #eee8f8;
+  height: 10px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 10px 0 18px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: #9b75d5;
+  transition: width .3s;
+}
+
+.story-title {
+  color: #b36a13;
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+.story {
+  background: #fff9e9;
+  border-radius: 18px;
+  padding: 20px;
+  text-align: left;
+  margin: 15px 0;
+  line-height: 1.8;
+  font-size: 1.08rem;
+}
+
+.story p {
+  margin: 0 0 12px;
+}
+
+.story p:last-child {
+  margin-bottom: 0;
+}
+.story-meta { color:#7a5a9e; font-size:.82rem; font-weight:bold; margin:6px 0; }
+.lesson-box { background:#eef8ef; border-left:5px solid #68a879; border-radius:12px; padding:14px 16px; text-align:left; margin:14px 0; line-height:1.6; }
+.lesson-box strong { color:#36734a; }
+
+
+.quiz {
+  background: #f5f0ff;
+  border-radius: 18px;
+  padding: 18px;
+  margin: 18px 0;
+  text-align: left;
+}
+
+.quiz h3 {
+  color: #7546bd;
+  margin-top: 0;
+}
+
+.question {
+  background: white;
+  border-radius: 13px;
+  padding: 13px;
+  margin: 12px 0;
+}
+
+.question p {
+  font-weight: bold;
+  margin: 0 0 10px;
+}
+
+.answer {
+  display: block;
+  width: 100%;
+  background: #fff;
+  color: #39424a;
+  border: 2px solid #e5ddf3;
+  text-align: left;
+  margin: 7px 0;
+  font-weight: normal;
+}
+
+.answer:hover {
+  background: #f5f0ff;
+}
+
+.answer.correct {
+  background: #e3f7ed;
+  border-color: #159b7b;
+}
+
+.answer.wrong {
+  background: #fff0ef;
+  border-color: #e47777;
+}
+
+.answer:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+#quizFeedback {
+  font-weight: bold;
+  min-height: 25px;
+  text-align: center;
+}
+
+button {
+  border: 0;
+  border-radius: 13px;
+  padding: 13px 18px;
+  color: white;
+  background: #7546bd;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 5px;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+#complete {
+  background: #159b7b;
+}
+
+#newStory {
+  background: #e08b27;
+}
+
+#feedback {
+  min-height: 30px;
+  margin: 15px 0;
+  font-weight: bold;
+}
+
+.note {
+  color: #89919a;
+  font-size: .85rem;
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none;
+}
+
+@media(max-width:480px) {
+  .game { padding: 17px; }
+  .story { font-size: 1rem; padding: 15px; }
+  h1 { font-size: 1.7rem; }
+}
+
+
+.stats {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.activity-log {
+  background: #f7f4ff;
+  border-radius: 16px;
+  padding: 15px;
+  margin: 16px 0;
+  text-align: left;
+}
+
+.activity-log h3 {
+  color: #7546bd;
+  margin: 0 0 10px;
+}
+
+#recentLog {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.7;
+}
+
+@media(max-width:480px) {
+  .stats { grid-template-columns: 1fr 1fr; }
+}
+
+
+.player-picker { text-align: center; padding: 10px 0 4px; }
+.player-picker h2 { color: #7546bd; margin: 18px 0 10px; font-size: 1.45rem; }
+.player-list { display: grid; gap: 10px; margin: 18px 0 22px; }
+.player-choice {
+  width: 100%; margin: 0; background: #f5f0ff; color: #7546bd;
+  border: 2px solid #e6dcf5; text-align: left; padding: 14px 16px;
+  border-radius: 14px;
+}
+.player-choice:hover { background: #eee6ff; }
+.player-empty { color: #7b8490; font-size: .9rem; margin: 26px 0; }
+.player-divider { border: 0; border-top: 1px solid #eee8f3; margin: 22px 0; }
+.add-player-title { color: #7546bd; margin: 0 0 14px; }
+.add-player-input {
+  width: 100%; border: 2px solid #e3dfeb; border-radius: 13px;
+  padding: 13px; font: inherit; text-align: center; margin-bottom: 9px;
+}
+.add-player-button { width: 100%; margin: 0; }
+.player-note { color: #89919a; font-size: .78rem; margin-top: 16px; }
+#playerMessage { color: #b34c4c; min-height: 1.2em; font-size: .85rem; }
+.player-topline {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; margin-bottom: 12px;
+}
+.player-greeting { color: #7546bd; font-weight: bold; text-align: left; }
+#changePlayer {
+  margin: 0; padding: 8px 11px; font-size: .78rem;
+  background: #eee8f8; color: #7546bd;
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="game">
+
+<section class="player-picker" id="playerPicker">
+  <h1>🇮🇳 Ammamma & Nanamma's Telugu Storytime 🌼</h1>
+  <p class="sub">Panchatantra classics, Telugu village tales, laughter, and gentle bedtime wisdom.</p>
+  <h2>Who's reading today?</h2>
+  <div class="player-list" id="playerList"></div>
+  <p class="player-empty hidden" id="noPlayers">No readers yet. Add a reader to begin!</p>
+  <hr class="player-divider">
+  <h2 class="add-player-title">Add a reader</h2>
+  <input class="add-player-input" id="newPlayerName" type="text"
+         maxlength="30" placeholder="Enter reader's name" autocomplete="off">
+  <button class="add-player-button" id="addPlayer" type="button">Add reader</button>
+  <p id="playerMessage" aria-live="polite"></p>
+  <p class="player-note">Each reader has their own saved reading progress.</p>
+</section>
+
+<div id="gameContent" class="hidden">
+  <div class="player-topline">
+    <div class="player-greeting" id="playerGreeting"></div>
+    <button id="changePlayer" type="button">Change reader</button>
+  </div>
+
+<h1>🇮🇳 Ammamma & Nanamma's Telugu Storytime</h1>
+
+<p class="sub">
+Traditional fables retold for young readers!
+</p>
+
+
+<div class="stats">
+  <div class="stat">
+    📅 Stories today
+    <strong id="todayCompleted">0</strong>
+  </div>
+
+  <div class="stat">
+    📖 All-time stories
+    <strong id="completed">0</strong>
+  </div>
+
+  <div class="stat">
+    ⭐ Reading level
+    <strong id="levelNumber">1</strong>
+  </div>
+</div>
+
+<div class="level" id="level">
+LEVEL 1 · LITTLE READERS
+</div>
+
+<div class="progress-track">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<div class="story-title" id="storyTitle"></div>
+
+<div class="story-meta" id="storyMeta"></div>
+<div class="story" id="story"></div>
+<div class="lesson-box" id="storyLesson"></div>
+
+<div id="feedback" aria-live="polite">
+Enjoy your story! 😊
+</div>
+
+<section class="activity-log">
+  <h3>📝 Recent reading</h3>
+  <ul id="recentLog"><li>Your finished stories will appear here.</li></ul>
+</section>
+
+<button id="complete">
+✅ I finished this story
+</button>
+
+<button id="newStory">
+📖 New story
+</button>
+
+<section class="quiz hidden" id="quiz">
+  <h3>🧠 What did Ammamma's story teach us?</h3>
+  <p>Think about the story, then answer these three questions.</p>
+  <div id="questions"></div>
+  <div id="quizFeedback" aria-live="polite"></div>
+</section>
+
+<p class="note">
+Traditional Panchatantra plots are retold in simple, original wording. Village and family stories are newly written; they are not presented as published tales by Sudha Murty or other authors.<br><br>
+Complete 100 stories to unlock the next reading level. Read a little, think kindly, and let each story stay with you.
+Keep reading, learning and having fun! 🌟
+</p>
+
+</div>
+
+</main>
+
+<script>
+
+  // START GAME
+
+// KEEP THE IPAD SCREEN AWAKE
+
+let wakeLock = null;
+
+async function keepScreenAwake() {
+  try {
+    if ("wakeLock" in navigator) {
+      wakeLock = await navigator.wakeLock.request("screen");
+      console.log("Screen will stay awake.");
+    }
+  } catch (error) {
+    console.log("Screen wake lock unavailable:", error);
+  }
+}
+
+// Request again if the user returns to the game tab.
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") {
+    keepScreenAwake();
+  }
+});
+
+// Try when the game opens.
+keepScreenAwake();
+
+// Also request after the first tap, for browsers that require user interaction.
+document.addEventListener("click", () => {
+  if (!wakeLock || wakeLock.released) {
+    keepScreenAwake();
+  }
+}, { once: true });
+
+  
+
+const $ = id => document.getElementById(id);
+
+const PLAYERS_KEY = "storyAdventurePlayers";
+const ACTIVE_PLAYER_KEY = "storyAdventureActivePlayer";
+let players = [];
+let activePlayer = null;
+
+try {
+  const savedPlayers = JSON.parse(localStorage.getItem(PLAYERS_KEY) || "[]");
+  players = Array.isArray(savedPlayers) ? savedPlayers : [];
+} catch {
+  players = [];
+}
+
+let activePlayerId = "";
+try { activePlayerId = localStorage.getItem(ACTIVE_PLAYER_KEY) || ""; } catch {}
+activePlayer = players.find(player => player.id === activePlayerId) || null;
+
+function playerKey(key) {
+  return `storyAdventure_${activePlayer.id}_indiaGrandma_${key}`;
+}
+function getPlayerItem(key) {
+  try { return localStorage.getItem(playerKey(key)); } catch { return null; }
+}
+function setPlayerItem(key, value) {
+  try { localStorage.setItem(playerKey(key), String(value)); } catch {}
+}
+function loadPlayerNumber(key, fallback) {
+  const value = Number(getPlayerItem(key));
+  return Number.isFinite(value) && value >= 0 ? Math.floor(value) : fallback;
+}
+
+function renderPlayerList() {
+  const list = $("playerList");
+  list.innerHTML = "";
+  $("noPlayers").classList.toggle("hidden", players.length > 0);
+  players.forEach(player => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "player-choice";
+    button.textContent = `👤  ${player.name}`;
+    button.addEventListener("click", () => {
+      try { localStorage.setItem(ACTIVE_PLAYER_KEY, player.id); } catch {}
+      location.reload();
+    });
+    list.appendChild(button);
+  });
+}
+
+function addPlayer() {
+  const input = $("newPlayerName");
+  const name = input.value.trim();
+  if (!name) {
+    $("playerMessage").textContent = "Please enter a name first.";
+    input.focus();
+    return;
+  }
+  if (players.some(player => player.name.toLowerCase() === name.toLowerCase())) {
+    $("playerMessage").textContent = "That reader is already listed. Choose their name above.";
+    return;
+  }
+  const player = {
+    id: `reader_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+    name
+  };
+  players.push(player);
+  try {
+    localStorage.setItem(PLAYERS_KEY, JSON.stringify(players));
+    localStorage.setItem(ACTIVE_PLAYER_KEY, player.id);
+    location.reload();
+  } catch {
+    players.pop();
+    $("playerMessage").textContent = "Could not save this reader on this device.";
+  }
+}
+
+$("addPlayer").addEventListener("click", addPlayer);
+$("newPlayerName").addEventListener("keydown", event => {
+  if (event.key === "Enter") addPlayer();
+});
+
+if (activePlayer) {
+  $("playerPicker").classList.add("hidden");
+  $("gameContent").classList.remove("hidden");
+  $("playerGreeting").textContent = `👋 ${activePlayer.name}'s reading`;
+} else {
+  $("playerPicker").classList.remove("hidden");
+  $("gameContent").classList.add("hidden");
+  renderPlayerList();
+}
+
+$("changePlayer").addEventListener("click", () => {
+  try { localStorage.removeItem(ACTIVE_PLAYER_KEY); } catch {}
+  location.reload();
+});
+
+let completed = activePlayer ? loadPlayerNumber("storyCompleted", 0) : 0;
+let recentStories = [];
+
+if (activePlayer) {
+  try {
+    recentStories = JSON.parse(getPlayerItem("recentStories") || "[]");
+    if (!Array.isArray(recentStories)) recentStories = [];
+  } catch {
+    recentStories = [];
+  }
+}
+
+// The reader profile is managed on the Home page.
+// The saved name remains in localStorage under storyReaderName.
+function getReaderName() {
+  try {
+    return localStorage.getItem("storyReaderName") || "";
+  } catch {
+    return "";
+  }
+}
+
+// Use the device's local calendar date for the daily counter.
+function localDateKey(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+let todayKey = localDateKey();
+let todayCompleted = 0;
+let storyLog = [];
+
+if (activePlayer) {
+try {
+  const savedDate = getPlayerItem("storyDailyDate");
+  const savedCount = loadPlayerNumber("storyDailyCount", 0);
+
+  if (savedDate === todayKey) {
+    todayCompleted = savedCount;
+  } else {
+    // A new local calendar day starts a fresh daily count.
+    setPlayerItem("storyDailyDate", todayKey);
+    setPlayerItem("storyDailyCount", "0");
+  }
+
+  const savedLog = JSON.parse(getPlayerItem("storyReadingLog") || "[]");
+  storyLog = Array.isArray(savedLog) ? savedLog : [];
+} catch {
+  todayCompleted = 0;
+  storyLog = [];
+}
+}
+
+function saveReadingLog() {
+  try {
+    setPlayerItem("storyDailyDate", todayKey);
+    setPlayerItem("storyDailyCount", String(todayCompleted));
+    // Keep the latest 100 completion records on this device.
+    setPlayerItem("storyReadingLog", JSON.stringify(storyLog.slice(-100)));
+  } catch {
+    console.warn("Reading log could not be saved.");
+  }
+}
+
+function refreshDailyCounter() {
+  const currentDate = localDateKey();
+  if (currentDate !== todayKey) {
+    todayKey = currentDate;
+    todayCompleted = 0;
+    saveReadingLog();
+  }
+}
+
+function renderRecentLog() {
+  const list = $("recentLog");
+  list.innerHTML = "";
+
+  const recent = storyLog.slice(-5).reverse();
+  if (recent.length === 0) {
+    const item = document.createElement("li");
+    item.textContent = "Your finished stories will appear here.";
+    list.appendChild(item);
+    return;
+  }
+
+  recent.forEach(entry => {
+    const item = document.createElement("li");
+    item.textContent = `${entry.date} — ${entry.title}`;
+    list.appendChild(item);
+  });
+}
+
+function updateDailyDisplay() {
+  refreshDailyCounter();
+  $("todayCompleted").textContent = todayCompleted;
+  renderRecentLog();
+}
+
+let currentStory = null;
+let currentStoryCompleted = false;
+let answeredQuestions = 0;
+let correctAnswers = 0;
+
+// READING LEVELS
+
+function getLevel() {
+  return Math.floor(completed / 100) + 1;
+}
+
+function levelName(level) {
+  if (level === 1) return "LITTLE READERS";
+  if (level === 2) return "GROWING READERS";
+  if (level === 3) return "CONFIDENT READERS";
+  if (level === 4) return "SUPER READERS";
+  return "STORY EXPLORERS";
+}
+
+function updateProgress() {
+  const level = getLevel();
+
+  $("completed").textContent = completed;
+  $("levelNumber").textContent = level;
+
+  $("level").textContent =
+    `LEVEL ${level} · ${levelName(level)}`;
+
+  const progress = completed % 100;
+
+  $("progressFill").style.width =
+    progress + "%";
+}
+
+// STORY LIBRARY
+// Each story has a different plot, setting and adventure.
+
+const stories = [
+  {
+    "title": "The Monkey and the Crocodile 🐒🐊",
+    "tradition": "Traditional Panchatantra tale · child-friendly retelling",
+    "paragraphs": [
+      "Beside a wide river lived a monkey in a fruit-filled tree. Every day he ate sweet fruit and watched the fish below.",
+      "One day a crocodile rested near the tree. The monkey kindly offered him fruit, and soon the two became friends.",
+      "The crocodile carried fruit home to share with his wife. But she became jealous and asked him to bring the monkey to her.",
+      "The crocodile invited the monkey across the river. Halfway there, he told the monkey the truth.",
+      "The monkey was frightened, but stayed calm. “Oh dear,” he said, “I left my heart safely in the tree. We must go back to fetch it!”",
+      "The crocodile turned around. As soon as they reached the bank, the monkey leapt into the branches.",
+      "“Friendship needs honesty,” called the monkey. “And a calm mind can help us through trouble.”"
+    ],
+    "lesson": "Stay calm when something goes wrong. A thoughtful answer is better than panic.",
+    "questions": [
+      {
+        "q": "Where did the monkey live?",
+        "a": [
+          "In a fruit tree",
+          "In a cave",
+          "In a boat"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Where did the crocodile invite the monkey?",
+        "a": [
+          "Across the river",
+          "To a mountain",
+          "To a market"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "How did the monkey escape?",
+        "a": [
+          "He asked to return for his heart",
+          "He fought the crocodile",
+          "He hid underwater"
+        ],
+        "correct": 0
+      }
+    ]
+  },
+  {
+    "title": "The Lion and the Clever Hare 🦁🐇",
+    "tradition": "Traditional Panchatantra tale · child-friendly retelling",
+    "paragraphs": [
+      "A proud lion frightened all the animals in a forest. At last, the animals agreed that one animal would visit him each day, so the others could live more peacefully.",
+      "One day it was a little hare’s turn. The hare walked slowly and reached the lion late.",
+      "“Why are you late?” roared the lion.",
+      "“Another lion stopped me,” said the hare. “He says he is the ruler of this forest.”",
+      "Angry, the lion demanded to see this rival. The hare led him to a deep well and pointed down.",
+      "The lion saw his own reflection. Thinking it was another lion, he roared. The reflection seemed to roar back.",
+      "The lion leapt toward the reflection and fell into the well. The little hare had used clever thinking instead of strength."
+    ],
+    "lesson": "Being thoughtful and brave can matter more than being big or strong.",
+    "questions": [
+      {
+        "q": "Why were the animals afraid?",
+        "a": [
+          "The lion hunted them",
+          "A storm was coming",
+          "A drum was loud"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What did the hare show the lion?",
+        "a": [
+          "A deep well",
+          "A cave",
+          "A mountain"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What helped the hare?",
+        "a": [
+          "Clever thinking",
+          "Sharp claws",
+          "A loud roar"
+        ],
+        "correct": 0
+      }
+    ]
+  },
+  {
+    "title": "The Tortoise and the Two Geese 🐢🪿",
+    "tradition": "Traditional Panchatantra tale · child-friendly retelling",
+    "paragraphs": [
+      "A tortoise lived beside a lake with two geese. They were good friends and spent many afternoons talking.",
+      "One year the lake began to dry. The geese decided to fly to another lake.",
+      "They wanted to take their friend. They found a strong stick and asked the tortoise to hold its middle gently with his mouth. Each goose would hold one end.",
+      "“Remember,” said the geese, “do not open your mouth while we are flying.”",
+      "Up they flew. People below looked up in surprise. “Look at that! A flying tortoise!” someone shouted.",
+      "The tortoise wanted to answer. He opened his mouth, let go of the stick, and fell.",
+      "The geese landed nearby and reminded him that listening carefully can keep us safe."
+    ],
+    "lesson": "Listen to good advice, especially when following it keeps you safe.",
+    "questions": [
+      {
+        "q": "Why did the geese leave?",
+        "a": [
+          "The lake was drying",
+          "They wanted a race",
+          "They lost a feather"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What did the tortoise hold?",
+        "a": [
+          "A stick",
+          "A flower",
+          "A rope"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Why did he fall?",
+        "a": [
+          "He opened his mouth",
+          "He fell asleep",
+          "The geese landed"
+        ],
+        "correct": 0
+      }
+    ]
+  },
+  {
+    "title": "The Doves and the Hunter’s Net 🕊️",
+    "tradition": "Traditional Panchatantra tale · child-friendly retelling",
+    "paragraphs": [
+      "A flock of doves flew together looking for food. One day they saw grains scattered on the ground.",
+      "The oldest dove felt unsure, but the others were hungry and flew down.",
+      "Suddenly a hunter’s net sprang up around them. The doves fluttered, but the net held tight.",
+      "“Do not pull alone,” called the oldest dove. “Let us flap our wings together!”",
+      "All the doves beat their wings at the same time. The net rose into the air with them.",
+      "They flew to a mouse who was a friend of the oldest dove. The mouse carefully chewed through the ropes until every bird was free.",
+      "The doves thanked their friends and promised to work together and stay alert."
+    ],
+    "lesson": "When everyone works together, a difficult problem can become easier.",
+    "questions": [
+      {
+        "q": "What trapped the doves?",
+        "a": [
+          "A hunter’s net",
+          "A cage",
+          "A river"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What did the doves do together?",
+        "a": [
+          "Flapped their wings",
+          "Built a nest",
+          "Swam away"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Who helped free them?",
+        "a": [
+          "A mouse",
+          "A deer",
+          "A parrot"
+        ],
+        "correct": 0
+      }
+    ]
+  },
+  {
+    "title": "The Mice Who Rescued the Elephants 🐘🐭",
+    "tradition": "Traditional Panchatantra tale · child-friendly retelling",
+    "paragraphs": [
+      "A herd of elephants walked through a forest and accidentally damaged the homes of many mice.",
+      "The mice were frightened, but their leader went to speak with the elephant king. “Please choose another path. One day, we may be able to help you too.”",
+      "The elephant king listened and led his herd along a different route.",
+      "Some days later, hunters caught the elephants in strong nets. The elephants trumpeted, but they could not break free.",
+      "The little mice heard the calls. They hurried over and nibbled through the ropes with their sharp teeth.",
+      "Before long, the elephants were free. The king thanked the mice and learned never to judge a friend by size."
+    ],
+    "lesson": "Everyone has something valuable to offer. Be kind to others, whatever their size.",
+    "questions": [
+      {
+        "q": "Whose homes were damaged?",
+        "a": [
+          "The mice",
+          "The monkeys",
+          "The deer"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What trapped the elephants?",
+        "a": [
+          "Hunters’ nets",
+          "A muddy pond",
+          "A fallen tree"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "How did the mice help?",
+        "a": [
+          "They chewed the ropes",
+          "They pushed the elephants",
+          "They called the rain"
+        ],
+        "correct": 0
+      }
+    ]
+  },
+  {
+    "title": "The Heron and the Crab 🦀",
+    "tradition": "Traditional Panchatantra tale · child-friendly retelling",
+    "paragraphs": [
+      "An old heron lived beside a pond full of fish. He thought of a trick to catch them easily.",
+      "He told the fish that their pond would soon dry up and offered to carry them to a bigger pond.",
+      "The worried fish believed him. One by one, he carried them away, but not to another pond.",
+      "A thoughtful crab asked for a ride too. On the way, the crab noticed fish bones below and understood the trick.",
+      "The crab held the heron firmly and demanded to be taken back. The heron had to return to the pond.",
+      "The crab told the other animals what had happened. They learned not to trust frightening promises without checking the truth."
+    ],
+    "lesson": "If someone uses fear to hurry you, pause, ask questions, and talk to a trusted grown-up.",
+    "questions": [
+      {
+        "q": "What did the heron say would happen?",
+        "a": [
+          "The pond would dry up",
+          "The pond would freeze",
+          "A tree would fall"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What made the crab suspicious?",
+        "a": [
+          "Fish bones below",
+          "A rainbow",
+          "A bell"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What did the crab do?",
+        "a": [
+          "Stayed alert and questioned the story",
+          "Believed every word",
+          "Flew away"
+        ],
+        "correct": 0
+      }
+    ]
+  },
+  {
+    "title": "Tenali Rama and the Missing Pot 🏺",
+    "tradition": "Tenali Rama folk-humor tradition · newly written episode, not a historical quotation",
+    "paragraphs": [
+      "In the town of Vijayanagara, Tenali Rama was known for his quick wit. One morning, a neighbour complained that his cooking pot had disappeared.",
+      "Tenali invited everyone who had borrowed pots to the courtyard. Beside a large pot, he placed a tiny clay pot.",
+      "“This little pot is the big pot’s baby,” he announced. “It was born last night!”",
+      "The crowd laughed. One man protested, “That is impossible. Pots do not have babies!”",
+      "Tenali smiled. “You are right. Then perhaps a pot cannot disappear all by itself either.”",
+      "The embarrassed borrower returned the missing pot. The neighbour thanked Tenali for solving the problem without a quarrel."
+    ],
+    "lesson": "A thoughtful question and a little humor can solve a problem better than an argument.",
+    "questions": [
+      {
+        "q": "What had disappeared?",
+        "a": [
+          "A cooking pot",
+          "A horse",
+          "A mango tree"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What did Tenali pretend the small pot was?",
+        "a": [
+          "The big pot’s baby",
+          "A lamp",
+          "A water jug"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "How did the pot return?",
+        "a": [
+          "The borrower was caught by his own words",
+          "A bird brought it",
+          "It appeared in a tree"
+        ],
+        "correct": 0
+      }
+    ]
+  },
+  {
+    "title": "The Village Panchayat’s Long Lunch 🍚",
+    "tradition": "Original Telugu village-humor story",
+    "paragraphs": [
+      "One sunny day, the village elders gathered under a neem tree to discuss a new footpath.",
+      "Ranga uncle brought a notebook. Subbamma aunty brought lemon rice. The village watchman brought a very serious face.",
+      "“First, we must decide where the path should go,” said Ranga uncle.",
+      "“After lunch,” said Subbamma. “People think better with a full stomach.” Everyone agreed.",
+      "Then they discussed whether to eat before or after the pickle. That took a long time too.",
+      "At last, a little girl named Meena pointed to the muddy track everyone already used. “Why don’t we make this path safer?” she asked.",
+      "The elders looked at the track. It was the simplest answer, and everyone had walked past it all morning."
+    ],
+    "lesson": "Listen to children too. A simple idea can be easy to miss when grown-ups overcomplicate things.",
+    "questions": [
+      {
+        "q": "Where did the elders meet?",
+        "a": [
+          "Under a neem tree",
+          "On a boat",
+          "At a station"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Who suggested improving the existing track?",
+        "a": [
+          "Meena",
+          "The watchman",
+          "Ranga uncle"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What is the lesson?",
+        "a": [
+          "Everyone can have a useful idea",
+          "Only elders have ideas",
+          "Lunch solves every problem"
+        ],
+        "correct": 0
+      }
+    ]
+  },
+  {
+    "title": "The Buffalo Who Answered the Temple Bell 🔔",
+    "tradition": "Original Telugu village-humor story",
+    "paragraphs": [
+      "In a small village, a gentle buffalo named Gauri lived near the temple street.",
+      "Every morning, when the temple bell rang, Gauri lifted her head and gave a loud “Moooo!”",
+      "One day the priest paused. “Gauri, are you answering the bell?” he asked.",
+      "From then on, the children waited for the bell and Gauri’s reply. Ding-ding! Moooo!",
+      "One morning the bell rope broke. The village became quiet. Gauri looked around, then gave one enormous moo.",
+      "Everyone burst into laughter. The temple helper fixed the rope, and the bell rang again.",
+      "“Now we have two musicians,” said the priest. Gauri swished her tail as if she agreed."
+    ],
+    "lesson": "A little laughter can bring a community together. Be gentle with animals.",
+    "questions": [
+      {
+        "q": "What sound did Gauri answer?",
+        "a": [
+          "A temple bell",
+          "A train whistle",
+          "A drum"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What happened to the bell rope?",
+        "a": [
+          "It broke",
+          "It turned blue",
+          "It flew away"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "How did the village respond?",
+        "a": [
+          "They laughed together",
+          "They became angry",
+          "They ran away"
+        ],
+        "correct": 0
+      }
+    ]
+  },
+  {
+    "title": "Ammamma’s Brass Box of Buttons 🧵",
+    "tradition": "Original Ammamma-style family bedtime story",
+    "paragraphs": [
+      "On a rainy evening, Ammamma opened a small brass box filled with buttons of every colour.",
+      "“This one came from your grandfather’s old shirt,” she said. “And this blue one came from the dress I wore on my first school day.”",
+      "Little Tara chose a shiny button and asked if she could keep it.",
+      "“You may,” said Ammamma, “but first let us sew it onto your school bag.” Together they worked slowly and safely, with Ammamma guiding her.",
+      "When the button was secure, Tara smiled. “Now I will remember this evening every time I carry my bag.”",
+      "Ammamma tucked the box away. “Things become precious because of the love and memories we attach to them.”"
+    ],
+    "lesson": "Listen to family stories. Everyday objects can carry memories, and shared time is a gift.",
+    "questions": [
+      {
+        "q": "What was inside Ammamma’s box?",
+        "a": [
+          "Buttons",
+          "Marbles",
+          "Shells"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Where did Tara sew the button?",
+        "a": [
+          "On her school bag",
+          "On a kite",
+          "On a window"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What made the buttons special?",
+        "a": [
+          "Their memories",
+          "Their price",
+          "Their size"
+        ],
+        "correct": 0
+      }
+    ]
+  },
+  {
+    "title": "The Small Coin and the School Library 📚",
+    "tradition": "Original values-based story · honesty and learning",
+    "paragraphs": [
+      "At the village school, Ravi found a small coin near the gate. He picked it up and showed it to his teacher.",
+      "“We should ask whose it is,” she said. They waited, and soon a younger child came looking worried.",
+      "“It was my bus coin,” the child said. “I thought I had lost it.”",
+      "Ravi returned it. The child smiled with relief.",
+      "Later, Ravi told his grandmother that he had wanted to buy a sweet with the coin, but he was glad he had returned it.",
+      "His grandmother said, “A sweet lasts a moment. The good feeling from doing the right thing can stay much longer.”",
+      "The next week, Ravi and his friends started a little book-sharing shelf in their classroom."
+    ],
+    "lesson": "Honesty builds trust. Small acts of kindness can inspire more kindness.",
+    "questions": [
+      {
+        "q": "Where did Ravi find the coin?",
+        "a": [
+          "Near the school gate",
+          "In a river",
+          "Under his pillow"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Whose coin was it?",
+        "a": [
+          "A younger child’s",
+          "The teacher’s",
+          "The shopkeeper’s"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What did the children start?",
+        "a": [
+          "A book-sharing shelf",
+          "A sweet shop",
+          "A kite club"
+        ],
+        "correct": 0
+      }
+    ]
+  },
+  {
+    "title": "The Little Seed and the Patient Gardener 🌱",
+    "tradition": "Original bedtime story · patience and care",
+    "paragraphs": [
+      "Nanamma gave little Arjun a seed and a small clay pot.",
+      "“Will it grow by tomorrow?” he asked.",
+      "“Let us give it sunlight, water, and time,” Nanamma replied.",
+      "Arjun checked the pot every hour. Nothing happened. He sighed.",
+      "Nanamma smiled. “Some important things grow quietly, even when we cannot see them yet.”",
+      "Arjun watered the soil gently each morning. After many days, a tiny green shoot appeared.",
+      "He ran to Nanamma. “It worked!”",
+      "“Your care helped,” she said. “Learning takes time too.”"
+    ],
+    "lesson": "Be patient with yourself. Practice and care help small beginnings grow.",
+    "questions": [
+      {
+        "q": "What did Nanamma give Arjun?",
+        "a": [
+          "A seed",
+          "A toy car",
+          "A kite"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What did the seed need?",
+        "a": [
+          "Sunlight, water, and time",
+          "Candy",
+          "A loud song"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What did Arjun learn?",
+        "a": [
+          "Growth takes patience",
+          "Everything happens in an hour",
+          "Seeds need no care"
+        ],
+        "correct": 0
+      }
+    ]
+  },
+  {
+    "title": "The Kind Shopkeeper of the Weekly Market 🥭",
+    "tradition": "Original Telugu village-life story · generosity",
+    "paragraphs": [
+      "Every Friday, the village market filled with baskets, bright cloth, and the smell of fresh dosas.",
+      "An old shopkeeper noticed a woman counting a few coins while her little son looked at the mangoes.",
+      "He chose two ripe mangoes and placed them gently in her basket. “These are extra from the morning,” he said with a smile.",
+      "The woman thanked him. The shopkeeper did not ask for praise. He simply returned to arranging his fruit.",
+      "That evening, his neighbour brought him a bowl of warm pesarattu because she had made too much.",
+      "The shopkeeper smiled. Kindness, he realized, often travels around a village and finds its way home."
+    ],
+    "lesson": "Give what you can without expecting a reward. Kindness makes a community stronger.",
+    "questions": [
+      {
+        "q": "When was the village market held?",
+        "a": [
+          "Every Friday",
+          "At midnight",
+          "Once a year"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What did the shopkeeper share?",
+        "a": [
+          "Two mangoes",
+          "A bicycle",
+          "A gold ring"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What did a neighbour bring him later?",
+        "a": [
+          "A bowl of food",
+          "A new shop",
+          "A prize"
+        ],
+        "correct": 0
+      }
+    ]
+  },
+  {
+    "title": "A Bedtime Promise Under the Stars 🌟",
+    "tradition": "Original Ammamma and Nanamma bedtime story · gentle life advice",
+    "paragraphs": [
+      "After dinner, the family sat on the veranda. The night breeze moved the jasmine near the doorway.",
+      "Little Kavya asked Nanamma, “How do I know if I am growing into a good person?”",
+      "Nanamma thought for a moment. “Ask yourself three small questions at the end of the day. Did I try my best? Was I kind? If I made a mistake, did I try to make it right?”",
+      "“What if I forget?” Kavya asked.",
+      "“Then begin again tomorrow,” Nanamma said. “Nobody learns everything in one day.”",
+      "Kavya thought of a classmate she had not let join a game. “Tomorrow I will ask her to play with us.”",
+      "Nanamma kissed her forehead. “That is a good promise. Sleep well, bangaram.”"
+    ],
+    "lesson": "You do not have to be perfect. Try your best, be kind, and make things right when you can.",
+    "questions": [
+      {
+        "q": "Where did the family sit after dinner?",
+        "a": [
+          "On the veranda",
+          "At the bus stop",
+          "In a shop"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What did Nanamma suggest Kavya ask herself?",
+        "a": [
+          "Was I kind and did I try my best?",
+          "Did I win every game?",
+          "Did I get the biggest toy?"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What did Kavya decide to do?",
+        "a": [
+          "Invite a classmate to play",
+          "Hide her toys",
+          "Skip school"
+        ],
+        "correct": 0
+      }
+    ]
+  }
+];
+
+// CHOOSE A STORY WITHOUT RECENT REPETITION
+
+function chooseStory() {
+  let available = stories.filter(
+    (story, index) => !recentStories.includes(index)
+  );
+
+  // Start a new round when all stories have been used.
+  if (available.length === 0) {
+    recentStories = [];
+    available = stories.map((story, index) => ({
+      story,
+      index
+    }));
+  } else {
+    available = available.map((story) => ({
+      story,
+      index: stories.indexOf(story)
+    }));
+  }
+
+  const chosen = available[
+    Math.floor(Math.random() * available.length)
+  ];
+
+  recentStories.push(chosen.index);
+
+  // Remember the last 7 stories, even after closing the browser.
+  recentStories = recentStories.slice(-7);
+
+  try {
+    setPlayerItem("recentStories", JSON.stringify(recentStories));
+  } catch {}
+
+  return chosen.story;
+}
+
+// DISPLAY THE STORY
+
+function displayStory() {
+  currentStory = chooseStory();
+  currentStoryCompleted = false;
+  answeredQuestions = 0;
+  correctAnswers = 0;
+
+  $("storyTitle").textContent = currentStory.title;
+  $("storyMeta").textContent = currentStory.tradition || "Bedtime story";
+  $("storyLesson").innerHTML = `<strong>🌙 Ammamma’s bedtime thought</strong><br>${currentStory.lesson || "A little kindness can brighten the day."}`;
+
+  $("story").innerHTML = "";
+
+  currentStory.paragraphs.forEach(paragraph => {
+    const p = document.createElement("p");
+    p.textContent = paragraph;
+    $("story").appendChild(p);
+  });
+
+
+  $("complete").disabled = false;
+  $("complete").textContent = "✅ I finished this story";
+
+  $("feedback").textContent = "Enjoy your story! 😊";
+
+  $("quiz").classList.add("hidden");
+  $("questions").innerHTML = "";
+  $("quizFeedback").textContent = "";
+}
+
+// QUIZ
+
+function showQuiz() {
+  $("quiz").classList.remove("hidden");
+  $("questions").innerHTML = "";
+
+  currentStory.questions.forEach((question, index) => {
+    const box = document.createElement("div");
+    box.className = "question";
+
+    const title = document.createElement("p");
+    title.textContent = `${index + 1}. ${question.q}`;
+    box.appendChild(title);
+
+    question.a.forEach((answer, answerIndex) => {
+      const button = document.createElement("button");
+      button.className = "answer";
+      button.textContent = answer;
+
+      button.addEventListener("click", () => {
+        if (button.disabled) return;
+
+        const buttons = box.querySelectorAll(".answer");
+
+        buttons.forEach((b, i) => {
+          b.disabled = true;
+
+          if (i === question.correct) {
+            b.classList.add("correct");
+          }
+        });
+
+        if (answerIndex === question.correct) {
+          correctAnswers++;
+          $("quizFeedback").textContent =
+            "Great answer! ⭐";
+        } else {
+          button.classList.add("wrong");
+          $("quizFeedback").textContent =
+            "Good try! Let's learn from the story. 😊";
+        }
+
+        answeredQuestions++;
+
+        if (answeredQuestions === 3) {
+          $("quizFeedback").textContent =
+            `You got ${correctAnswers} out of 3 questions right! 🌟`;
+        }
+      });
+
+      box.appendChild(button);
+    });
+
+    $("questions").appendChild(box);
+  });
+}
+
+// COMPLETE STORY
+
+$("complete").addEventListener("click", () => {
+  if (currentStoryCompleted) return;
+
+  completed++;
+  refreshDailyCounter();
+  todayCompleted++;
+
+  const completionDate = localDateKey();
+  storyLog.push({
+    date: completionDate,
+    title: currentStory.title,
+    completedAt: new Date().toISOString()
+  });
+  storyLog = storyLog.slice(-100);
+
+  try {
+    setPlayerItem("storyCompleted", completed);
+  } catch {}
+
+  saveReadingLog();
+  currentStoryCompleted = true;
+
+  updateProgress();
+  updateDailyDisplay();
+
+  $("complete").disabled = true;
+  $("complete").textContent = "🎉 Story completed!";
+
+  if (completed % 100 === 0) {
+    $("feedback").textContent =
+      `🌟 Amazing! You completed 100 more stories! Welcome to Level ${getLevel()}!`;
+  } else {
+    $("feedback").textContent =
+      "🎉 Well done! You are becoming a great reader!";
+  }
+
+  showQuiz();
+});
+
+// NEW STORY
+
+$("newStory").addEventListener("click", () => {
+  displayStory();
+});
+
+// START GAME
+
+if (activePlayer) {
+  updateProgress();
+  updateDailyDisplay();
+  displayStory();
+}
+
+</script>
+
+</body>
+</html>
