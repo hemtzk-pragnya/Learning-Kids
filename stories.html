@@ -6,6 +6,8 @@
 <title>Story Adventure</title>
 
 <style>
+html { font-size: 120%; } /* Increase all rem-based text by 20% */
+
 * { box-sizing: border-box; }
 
 body {
@@ -105,28 +107,6 @@ h1 {
   margin-bottom: 0;
 }
 
-.vocabulary {
-  background: #f0f8ff;
-  border-radius: 16px;
-  padding: 15px;
-  margin: 15px 0;
-  text-align: left;
-}
-
-.vocabulary h3 {
-  color: #3675a8;
-  margin: 0 0 10px;
-  font-size: 1.05rem;
-}
-
-.word {
-  margin: 8px 0;
-  line-height: 1.5;
-}
-
-.word strong {
-  color: #7546bd;
-}
 
 .quiz {
   background: #f5f0ff;
@@ -235,6 +215,77 @@ button:disabled {
   .story { font-size: 1rem; padding: 15px; }
   h1 { font-size: 1.7rem; }
 }
+
+.profile {
+  background: #fff5fb;
+  border: 2px solid #f4d8eb;
+  border-radius: 16px;
+  padding: 13px;
+  margin: 16px 0;
+  text-align: left;
+}
+
+.profile label {
+  display: block;
+  font-weight: bold;
+  color: #7546bd;
+  margin-bottom: 8px;
+}
+
+.profile-row {
+  display: flex;
+  gap: 8px;
+}
+
+.profile input {
+  min-width: 0;
+  flex: 1;
+  border: 2px solid #e5ddf3;
+  border-radius: 11px;
+  padding: 11px;
+  font: inherit;
+}
+
+.profile button {
+  margin: 0;
+  white-space: nowrap;
+}
+
+#profileMessage {
+  min-height: 18px;
+  margin: 7px 0 0;
+  color: #68717c;
+  font-size: .85rem;
+}
+
+.stats {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.activity-log {
+  background: #f7f4ff;
+  border-radius: 16px;
+  padding: 15px;
+  margin: 16px 0;
+  text-align: left;
+}
+
+.activity-log h3 {
+  color: #7546bd;
+  margin: 0 0 10px;
+}
+
+#recentLog {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.7;
+}
+
+@media(max-width:480px) {
+  .stats { grid-template-columns: 1fr 1fr; }
+  .profile-row { flex-direction: column; }
+}
+
 </style>
 </head>
 
@@ -248,9 +299,24 @@ button:disabled {
 Read a fun story every day and grow your reading skills!
 </p>
 
+<section class="profile">
+  <label for="profileName">👋 My reader profile</label>
+  <div class="profile-row">
+    <input id="profileName" type="text" maxlength="30"
+           placeholder="Enter your name" autocomplete="given-name">
+    <button id="saveProfile" type="button">Save name</button>
+  </div>
+  <p id="profileMessage" aria-live="polite">Your name is saved on this device.</p>
+</section>
+
 <div class="stats">
   <div class="stat">
-    📖 Stories completed
+    📅 Stories today
+    <strong id="todayCompleted">0</strong>
+  </div>
+
+  <div class="stat">
+    📖 All-time stories
     <strong id="completed">0</strong>
   </div>
 
@@ -272,14 +338,14 @@ LEVEL 1 · LITTLE READERS
 
 <div class="story" id="story"></div>
 
-<div class="vocabulary">
-  <h3>🌟 New words to learn</h3>
-  <div id="vocabulary"></div>
-</div>
-
 <div id="feedback" aria-live="polite">
 Enjoy your story! 😊
 </div>
+
+<section class="activity-log">
+  <h3>📝 Recent reading</h3>
+  <ul id="recentLog"><li>Your finished stories will appear here.</li></ul>
+</section>
 
 <button id="complete">
 ✅ I finished this story
@@ -365,6 +431,116 @@ try {
   if (!Array.isArray(recentStories)) recentStories = [];
 } catch {
   recentStories = [];
+}
+
+// Keep the reader's name on this device.
+function loadProfile() {
+  try {
+    return localStorage.getItem("storyReaderName") || "";
+  } catch {
+    return "";
+  }
+}
+
+function saveProfile() {
+  const name = $("profileName").value.trim();
+  if (!name) {
+    $("profileMessage").textContent = "Please enter a name first.";
+    return;
+  }
+
+  try {
+    localStorage.setItem("storyReaderName", name);
+    $("profileMessage").textContent = `Welcome, ${name}! Your name is saved.`;
+  } catch {
+    $("profileMessage").textContent = "Could not save the name on this device.";
+  }
+}
+
+$("profileName").value = loadProfile();
+if ($("profileName").value) {
+  $("profileMessage").textContent = `Welcome back, ${$("profileName").value}!`;
+}
+
+$("saveProfile").addEventListener("click", saveProfile);
+$("profileName").addEventListener("keydown", event => {
+  if (event.key === "Enter") saveProfile();
+});
+
+// Use the device's local calendar date for the daily counter.
+function localDateKey(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+let todayKey = localDateKey();
+let todayCompleted = 0;
+let storyLog = [];
+
+try {
+  const savedDate = localStorage.getItem("storyDailyDate");
+  const savedCount = loadNumber("storyDailyCount", 0);
+
+  if (savedDate === todayKey) {
+    todayCompleted = savedCount;
+  } else {
+    // A new local calendar day starts a fresh daily count.
+    localStorage.setItem("storyDailyDate", todayKey);
+    localStorage.setItem("storyDailyCount", "0");
+  }
+
+  const savedLog = JSON.parse(localStorage.getItem("storyReadingLog") || "[]");
+  storyLog = Array.isArray(savedLog) ? savedLog : [];
+} catch {
+  todayCompleted = 0;
+  storyLog = [];
+}
+
+function saveReadingLog() {
+  try {
+    localStorage.setItem("storyDailyDate", todayKey);
+    localStorage.setItem("storyDailyCount", String(todayCompleted));
+    // Keep the latest 100 completion records on this device.
+    localStorage.setItem("storyReadingLog", JSON.stringify(storyLog.slice(-100)));
+  } catch {
+    console.warn("Reading log could not be saved.");
+  }
+}
+
+function refreshDailyCounter() {
+  const currentDate = localDateKey();
+  if (currentDate !== todayKey) {
+    todayKey = currentDate;
+    todayCompleted = 0;
+    saveReadingLog();
+  }
+}
+
+function renderRecentLog() {
+  const list = $("recentLog");
+  list.innerHTML = "";
+
+  const recent = storyLog.slice(-5).reverse();
+  if (recent.length === 0) {
+    const item = document.createElement("li");
+    item.textContent = "Your finished stories will appear here.";
+    list.appendChild(item);
+    return;
+  }
+
+  recent.forEach(entry => {
+    const item = document.createElement("li");
+    item.textContent = `${entry.date} — ${entry.title}`;
+    list.appendChild(item);
+  });
+}
+
+function updateDailyDisplay() {
+  refreshDailyCounter();
+  $("todayCompleted").textContent = todayCompleted;
+  renderRecentLog();
 }
 
 let currentStory = null;
@@ -728,21 +904,6 @@ function displayStory() {
     $("story").appendChild(p);
   });
 
-  $("vocabulary").innerHTML = "";
-
-  currentStory.words.forEach(word => {
-    const div = document.createElement("div");
-    div.className = "word";
-
-    const strong = document.createElement("strong");
-    strong.textContent = word[0] + " ";
-
-    const explanation = document.createElement("span");
-    explanation.textContent = "— " + word[1];
-
-    div.append(strong, explanation);
-    $("vocabulary").appendChild(div);
-  });
 
   $("complete").disabled = false;
   $("complete").textContent = "✅ I finished this story";
@@ -817,14 +978,26 @@ $("complete").addEventListener("click", () => {
   if (currentStoryCompleted) return;
 
   completed++;
+  refreshDailyCounter();
+  todayCompleted++;
+
+  const completionDate = localDateKey();
+  storyLog.push({
+    date: completionDate,
+    title: currentStory.title,
+    completedAt: new Date().toISOString()
+  });
+  storyLog = storyLog.slice(-100);
 
   try {
     localStorage.setItem("storyCompleted", completed);
   } catch {}
 
+  saveReadingLog();
   currentStoryCompleted = true;
 
   updateProgress();
+  updateDailyDisplay();
 
   $("complete").disabled = true;
   $("complete").textContent = "🎉 Story completed!";
@@ -849,6 +1022,7 @@ $("newStory").addEventListener("click", () => {
 // START GAME
 
 updateProgress();
+updateDailyDisplay();
 displayStory();
 
 </script>
