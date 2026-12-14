@@ -216,47 +216,6 @@ button:disabled {
   h1 { font-size: 1.7rem; }
 }
 
-.profile {
-  background: #fff5fb;
-  border: 2px solid #f4d8eb;
-  border-radius: 16px;
-  padding: 13px;
-  margin: 16px 0;
-  text-align: left;
-}
-
-.profile label {
-  display: block;
-  font-weight: bold;
-  color: #7546bd;
-  margin-bottom: 8px;
-}
-
-.profile-row {
-  display: flex;
-  gap: 8px;
-}
-
-.profile input {
-  min-width: 0;
-  flex: 1;
-  border: 2px solid #e5ddf3;
-  border-radius: 11px;
-  padding: 11px;
-  font: inherit;
-}
-
-.profile button {
-  margin: 0;
-  white-space: nowrap;
-}
-
-#profileMessage {
-  min-height: 18px;
-  margin: 7px 0 0;
-  color: #68717c;
-  font-size: .85rem;
-}
 
 .stats {
   grid-template-columns: repeat(3, 1fr);
@@ -283,7 +242,36 @@ button:disabled {
 
 @media(max-width:480px) {
   .stats { grid-template-columns: 1fr 1fr; }
-  .profile-row { flex-direction: column; }
+}
+
+
+.player-picker { text-align: center; padding: 10px 0 4px; }
+.player-picker h2 { color: #7546bd; margin: 18px 0 10px; font-size: 1.45rem; }
+.player-list { display: grid; gap: 10px; margin: 18px 0 22px; }
+.player-choice {
+  width: 100%; margin: 0; background: #f5f0ff; color: #7546bd;
+  border: 2px solid #e6dcf5; text-align: left; padding: 14px 16px;
+  border-radius: 14px;
+}
+.player-choice:hover { background: #eee6ff; }
+.player-empty { color: #7b8490; font-size: .9rem; margin: 26px 0; }
+.player-divider { border: 0; border-top: 1px solid #eee8f3; margin: 22px 0; }
+.add-player-title { color: #7546bd; margin: 0 0 14px; }
+.add-player-input {
+  width: 100%; border: 2px solid #e3dfeb; border-radius: 13px;
+  padding: 13px; font: inherit; text-align: center; margin-bottom: 9px;
+}
+.add-player-button { width: 100%; margin: 0; }
+.player-note { color: #89919a; font-size: .78rem; margin-top: 16px; }
+#playerMessage { color: #b34c4c; min-height: 1.2em; font-size: .85rem; }
+.player-topline {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; margin-bottom: 12px;
+}
+.player-greeting { color: #7546bd; font-weight: bold; text-align: left; }
+#changePlayer {
+  margin: 0; padding: 8px 11px; font-size: .78rem;
+  background: #eee8f8; color: #7546bd;
 }
 
 </style>
@@ -293,21 +281,33 @@ button:disabled {
 
 <main class="game">
 
+<section class="player-picker" id="playerPicker">
+  <h1>📚 Story Adventure! 🌟</h1>
+  <p class="sub">Ready for a little reading adventure?</p>
+  <h2>Who's reading today?</h2>
+  <div class="player-list" id="playerList"></div>
+  <p class="player-empty hidden" id="noPlayers">No readers yet. Add a reader to begin!</p>
+  <hr class="player-divider">
+  <h2 class="add-player-title">Add a reader</h2>
+  <input class="add-player-input" id="newPlayerName" type="text"
+         maxlength="30" placeholder="Enter reader's name" autocomplete="off">
+  <button class="add-player-button" id="addPlayer" type="button">Add reader</button>
+  <p id="playerMessage" aria-live="polite"></p>
+  <p class="player-note">Each reader has their own saved reading progress.</p>
+</section>
+
+<div id="gameContent" class="hidden">
+  <div class="player-topline">
+    <div class="player-greeting" id="playerGreeting"></div>
+    <button id="changePlayer" type="button">Change reader</button>
+  </div>
+
 <h1>📚 Story Adventure!</h1>
 
 <p class="sub">
 Read a fun story every day and grow your reading skills!
 </p>
 
-<section class="profile">
-  <label for="profileName">👋 My reader profile</label>
-  <div class="profile-row">
-    <input id="profileName" type="text" maxlength="30"
-           placeholder="Enter your name" autocomplete="given-name">
-    <button id="saveProfile" type="button">Save name</button>
-  </div>
-  <p id="profileMessage" aria-live="polite">Your name is saved on this device.</p>
-</section>
 
 <div class="stats">
   <div class="stat">
@@ -367,6 +367,8 @@ Complete 100 stories to unlock the next reading level.
 Keep reading, learning and having fun! 🌟
 </p>
 
+</div>
+
 </main>
 
 <script>
@@ -406,66 +408,124 @@ document.addEventListener("click", () => {
 }, { once: true });
 
   
+
 const $ = id => document.getElementById(id);
 
-// Save progress safely on this device.
-function loadNumber(key, fallback) {
+const PLAYERS_KEY = "storyAdventurePlayers";
+const ACTIVE_PLAYER_KEY = "storyAdventureActivePlayer";
+let players = [];
+let activePlayer = null;
+
+try {
+  const savedPlayers = JSON.parse(localStorage.getItem(PLAYERS_KEY) || "[]");
+  players = Array.isArray(savedPlayers) ? savedPlayers : [];
+} catch {
+  players = [];
+}
+
+let activePlayerId = "";
+try { activePlayerId = localStorage.getItem(ACTIVE_PLAYER_KEY) || ""; } catch {}
+activePlayer = players.find(player => player.id === activePlayerId) || null;
+
+function playerKey(key) {
+  return `storyAdventure_${activePlayer.id}_${key}`;
+}
+function getPlayerItem(key) {
+  try { return localStorage.getItem(playerKey(key)); } catch { return null; }
+}
+function setPlayerItem(key, value) {
+  try { localStorage.setItem(playerKey(key), String(value)); } catch {}
+}
+function loadPlayerNumber(key, fallback) {
+  const value = Number(getPlayerItem(key));
+  return Number.isFinite(value) && value >= 0 ? Math.floor(value) : fallback;
+}
+
+function renderPlayerList() {
+  const list = $("playerList");
+  list.innerHTML = "";
+  $("noPlayers").classList.toggle("hidden", players.length > 0);
+  players.forEach(player => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "player-choice";
+    button.textContent = `👤  ${player.name}`;
+    button.addEventListener("click", () => {
+      try { localStorage.setItem(ACTIVE_PLAYER_KEY, player.id); } catch {}
+      location.reload();
+    });
+    list.appendChild(button);
+  });
+}
+
+function addPlayer() {
+  const input = $("newPlayerName");
+  const name = input.value.trim();
+  if (!name) {
+    $("playerMessage").textContent = "Please enter a name first.";
+    input.focus();
+    return;
+  }
+  if (players.some(player => player.name.toLowerCase() === name.toLowerCase())) {
+    $("playerMessage").textContent = "That reader is already listed. Choose their name above.";
+    return;
+  }
+  const player = {
+    id: `reader_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+    name
+  };
+  players.push(player);
   try {
-    const value = Number(localStorage.getItem(key));
-    return Number.isFinite(value) && value >= 0
-      ? Math.floor(value)
-      : fallback;
+    localStorage.setItem(PLAYERS_KEY, JSON.stringify(players));
+    localStorage.setItem(ACTIVE_PLAYER_KEY, player.id);
+    location.reload();
   } catch {
-    return fallback;
+    players.pop();
+    $("playerMessage").textContent = "Could not save this reader on this device.";
   }
 }
 
-let completed = loadNumber("storyCompleted", 0);
-let recentStories = [];
+$("addPlayer").addEventListener("click", addPlayer);
+$("newPlayerName").addEventListener("keydown", event => {
+  if (event.key === "Enter") addPlayer();
+});
 
-try {
-  recentStories = JSON.parse(
-    localStorage.getItem("recentStories") || "[]"
-  );
-
-  if (!Array.isArray(recentStories)) recentStories = [];
-} catch {
-  recentStories = [];
+if (activePlayer) {
+  $("playerPicker").classList.add("hidden");
+  $("gameContent").classList.remove("hidden");
+  $("playerGreeting").textContent = `👋 ${activePlayer.name}'s reading`;
+} else {
+  $("playerPicker").classList.remove("hidden");
+  $("gameContent").classList.add("hidden");
+  renderPlayerList();
 }
 
-// Keep the reader's name on this device.
-function loadProfile() {
+$("changePlayer").addEventListener("click", () => {
+  try { localStorage.removeItem(ACTIVE_PLAYER_KEY); } catch {}
+  location.reload();
+});
+
+let completed = activePlayer ? loadPlayerNumber("storyCompleted", 0) : 0;
+let recentStories = [];
+
+if (activePlayer) {
+  try {
+    recentStories = JSON.parse(getPlayerItem("recentStories") || "[]");
+    if (!Array.isArray(recentStories)) recentStories = [];
+  } catch {
+    recentStories = [];
+  }
+}
+
+// The reader profile is managed on the Home page.
+// The saved name remains in localStorage under storyReaderName.
+function getReaderName() {
   try {
     return localStorage.getItem("storyReaderName") || "";
   } catch {
     return "";
   }
 }
-
-function saveProfile() {
-  const name = $("profileName").value.trim();
-  if (!name) {
-    $("profileMessage").textContent = "Please enter a name first.";
-    return;
-  }
-
-  try {
-    localStorage.setItem("storyReaderName", name);
-    $("profileMessage").textContent = `Welcome, ${name}! Your name is saved.`;
-  } catch {
-    $("profileMessage").textContent = "Could not save the name on this device.";
-  }
-}
-
-$("profileName").value = loadProfile();
-if ($("profileName").value) {
-  $("profileMessage").textContent = `Welcome back, ${$("profileName").value}!`;
-}
-
-$("saveProfile").addEventListener("click", saveProfile);
-$("profileName").addEventListener("keydown", event => {
-  if (event.key === "Enter") saveProfile();
-});
 
 // Use the device's local calendar date for the daily counter.
 function localDateKey(date = new Date()) {
@@ -479,31 +539,33 @@ let todayKey = localDateKey();
 let todayCompleted = 0;
 let storyLog = [];
 
+if (activePlayer) {
 try {
-  const savedDate = localStorage.getItem("storyDailyDate");
-  const savedCount = loadNumber("storyDailyCount", 0);
+  const savedDate = getPlayerItem("storyDailyDate");
+  const savedCount = loadPlayerNumber("storyDailyCount", 0);
 
   if (savedDate === todayKey) {
     todayCompleted = savedCount;
   } else {
     // A new local calendar day starts a fresh daily count.
-    localStorage.setItem("storyDailyDate", todayKey);
-    localStorage.setItem("storyDailyCount", "0");
+    setPlayerItem("storyDailyDate", todayKey);
+    setPlayerItem("storyDailyCount", "0");
   }
 
-  const savedLog = JSON.parse(localStorage.getItem("storyReadingLog") || "[]");
+  const savedLog = JSON.parse(getPlayerItem("storyReadingLog") || "[]");
   storyLog = Array.isArray(savedLog) ? savedLog : [];
 } catch {
   todayCompleted = 0;
   storyLog = [];
 }
+}
 
 function saveReadingLog() {
   try {
-    localStorage.setItem("storyDailyDate", todayKey);
-    localStorage.setItem("storyDailyCount", String(todayCompleted));
+    setPlayerItem("storyDailyDate", todayKey);
+    setPlayerItem("storyDailyCount", String(todayCompleted));
     // Keep the latest 100 completion records on this device.
-    localStorage.setItem("storyReadingLog", JSON.stringify(storyLog.slice(-100)));
+    setPlayerItem("storyReadingLog", JSON.stringify(storyLog.slice(-100)));
   } catch {
     console.warn("Reading log could not be saved.");
   }
@@ -877,10 +939,7 @@ function chooseStory() {
   recentStories = recentStories.slice(-7);
 
   try {
-    localStorage.setItem(
-      "recentStories",
-      JSON.stringify(recentStories)
-    );
+    setPlayerItem("recentStories", JSON.stringify(recentStories));
   } catch {}
 
   return chosen.story;
@@ -990,7 +1049,7 @@ $("complete").addEventListener("click", () => {
   storyLog = storyLog.slice(-100);
 
   try {
-    localStorage.setItem("storyCompleted", completed);
+    setPlayerItem("storyCompleted", completed);
   } catch {}
 
   saveReadingLog();
@@ -1021,9 +1080,11 @@ $("newStory").addEventListener("click", () => {
 
 // START GAME
 
-updateProgress();
-updateDailyDisplay();
-displayStory();
+if (activePlayer) {
+  updateProgress();
+  updateDailyDisplay();
+  displayStory();
+}
 
 </script>
 
