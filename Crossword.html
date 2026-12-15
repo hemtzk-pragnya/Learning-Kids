@@ -6,8 +6,8 @@
 <title>Word Search Adventure | Reading & Brain Games</title>
 <style>
 html{font-size:120%}*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:14px;background:linear-gradient(135deg,#fff0a8,#ffd9ec);font-family:"Trebuchet MS",Arial,sans-serif;color:#263238}
-.game{width:min(100%,760px);background:#fff;border-radius:28px;padding:24px;text-align:center;box-shadow:0 12px 35px #7546bd22}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:8px;background:linear-gradient(135deg,#fff0a8,#ffd9ec);font-family:"Trebuchet MS",Arial,sans-serif;color:#263238}
+.game{width:min(100%,700px);background:#fff;border-radius:22px;padding:16px;text-align:center;box-shadow:0 12px 35px #7546bd22}
 h1{color:#7546bd;margin:0;font-size:1.9rem}.sub{color:#68717c;margin:7px 0 18px}
 button{border:0;border-radius:13px;padding:12px 16px;color:#fff;background:#7546bd;font-size:.95rem;font-weight:bold;cursor:pointer;margin:4px}
 button:disabled{opacity:.45;cursor:not-allowed}
@@ -20,29 +20,29 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .player-note,.note{color:#89919a;font-size:.8rem;line-height:1.5}
 .player-topline{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
 .player-greeting{color:#7546bd;font-weight:bold;text-align:left}#changePlayer{margin:0;padding:8px 11px;font-size:.78rem;background:#eee8f8;color:#7546bd}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
-.stat{background:#f5f0ff;padding:11px;border-radius:13px;font-size:.82rem}.stat strong{display:block;font-size:1.35rem;margin-top:4px}
-.level{color:#7546bd;font-weight:bold;margin:12px}.progress-track{background:#eee8f8;height:10px;border-radius:20px;overflow:hidden;margin:10px 0 18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}
+.stat{background:#f5f0ff;padding:8px;border-radius:11px;font-size:.78rem}.stat strong{display:block;font-size:1.35rem;margin-top:4px}
+.level{color:#7546bd;font-weight:bold;margin:12px}.progress-track{background:#eee8f8;height:8px;border-radius:20px;overflow:hidden;margin:7px 0 12px}
 .progress-fill{height:100%;width:0;background:#9b75d5;transition:width .3s}
-.exercise-title{color:#b36a13;font-size:1.35rem;font-weight:bold;margin:14px 0 6px}
+.exercise-title{color:#b36a13;font-size:1.2rem;font-weight:bold;margin:8px 0 4px}
 .instructions{background:#fff9e9;border-radius:14px;padding:12px;margin:10px 0 14px;line-height:1.5}
 .puzzle-wrap{overflow-x:auto;padding:4px 0 10px}
 .grid{display:grid;grid-template-columns:repeat(var(--grid-size,12),minmax(0,1fr));gap:3px;width:min(100%,590px);margin:0 auto;touch-action:pan-y;user-select:none}
 .cell{aspect-ratio:1;min-width:0;border-radius:5px;background:#f5f0ff;color:#353044;border:1px solid #e6def3;display:grid;place-items:center;font-weight:bold;font-size:clamp(.65rem,2.6vw,1rem);cursor:pointer;padding:0;margin:0;touch-action:none;overscroll-behavior:contain;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .cell.selected{background:#ffe39b!important;border-color:#e3a52d!important;color:#4a3510!important;outline:2px solid #e3a52d;z-index:1}
 .cell.found{color:#fff;border-color:transparent}
-.words-panel{background:#f7f4ff;border-radius:16px;padding:14px;margin:12px 0;text-align:left}
-.words-panel h3{margin:0 0 10px;color:#7546bd;text-align:center}
-.word-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.word-chip{border-radius:10px;background:white;padding:8px 6px;text-align:center;font-size:.8rem;font-weight:bold;border:2px solid #eee8f8;min-width:0;overflow-wrap:anywhere}
+.words-panel{background:#f7f4ff;border-radius:14px;padding:10px;margin:8px 0;text-align:left}
+.words-panel h3{margin:0 0 7px;color:#7546bd;text-align:center;font-size:1rem}
+.word-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.word-chip{border-radius:9px;background:white;padding:6px 4px;text-align:center;font-size:.75rem;font-weight:bold;border:2px solid #eee8f8;min-width:0;overflow-wrap:anywhere}
 .word-chip.found{text-decoration:line-through;text-decoration-thickness:2px;color:#fff}
-.word-chip small{display:block;font-weight:normal;font-size:.68rem;opacity:.9}
-.actions{display:flex;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.word-chip small{display:block;font-weight:normal;font-size:.62rem;opacity:.9}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;margin:6px 0}
 #nextExercise{background:#e08b27}#hint{background:#159b7b}
 #feedback{min-height:28px;font-weight:bold;margin:10px 0}
 .activity-log{background:#f7f4ff;border-radius:16px;padding:14px;margin:15px 0;text-align:left}
 .activity-log h3{color:#7546bd;margin:0 0 8px}#recentLog{margin:0;padding-left:20px;line-height:1.7}
-@media(max-width:480px){.game{padding:16px}.stats{grid-template-columns:1fr 1fr}.grid{gap:2px}.word-list{grid-template-columns:repeat(2,minmax(0,1fr))}.cell{border-radius:3px}}
+@media(max-width:480px){.game{padding:12px}.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.grid{gap:2px}.word-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.cell{border-radius:3px}.word-chip{font-size:.7rem;padding:5px 3px}}
 </style>
 </head>
 <body>
@@ -194,7 +194,24 @@ $("grid").addEventListener("click",event=>{
 });
 function renderWordList(){
  const el=$("wordList");el.innerHTML="";
- puzzleWords.forEach(w=>{const chip=document.createElement("div");chip.className="word-chip";chip.id="word_"+w;chip.textContent=w;el.appendChild(chip)});
+ const pending=puzzleWords.filter(w=>!found.has(w));
+ const completed=puzzleWords.filter(w=>found.has(w));
+ [...pending,...completed].forEach(w=>{
+  const chip=document.createElement("div");
+  chip.className="word-chip"+(found.has(w)?" found":"");
+  chip.id="word_"+w;
+  chip.textContent=w;
+  if(found.has(w)){
+   const color=found.get(w).color;
+   chip.style.background=color;
+   chip.style.borderColor=color;
+   chip.style.color="#fff";
+   chip.style.textDecorationColor="#fff";
+   chip.style.textDecoration="line-through";
+   chip.innerHTML=`${w}<small>FOUND ✓</small>`;
+  }
+  el.appendChild(chip);
+ });
 }
 function cellAt(r,c){return $("grid").querySelector(`.cell[data-r="${r}"][data-c="${c}"]`)}
 function tapCell(r,c){
@@ -227,7 +244,7 @@ function tapCell(r,c){
  // keep selecting so the longer word can be completed.
  if(exact && !longerPrefix){
   selectedStart=null;clearHighlights();
-  const color=COLORS[found.size%COLORS.length];found.set(exact,{color,cells});paintFound();
+  const color=COLORS[found.size%COLORS.length];found.set(exact,{color,cells});paintFound();renderWordList();
   $("feedback").textContent=`Great job! You found ${exact}!`;
   $("foundCount").textContent=`${found.size}/${puzzleWords.length}`;
   if(found.size===puzzleWords.length)finishPuzzle();
@@ -240,7 +257,7 @@ function tapCell(r,c){
  }
  if(exact){
   selectedStart=null;clearHighlights();
-  const color=COLORS[found.size%COLORS.length];found.set(exact,{color,cells});paintFound();
+  const color=COLORS[found.size%COLORS.length];found.set(exact,{color,cells});paintFound();renderWordList();
   $("feedback").textContent=`Great job! You found ${exact}!`;
   $("foundCount").textContent=`${found.size}/${puzzleWords.length}`;
   if(found.size===puzzleWords.length)finishPuzzle();
